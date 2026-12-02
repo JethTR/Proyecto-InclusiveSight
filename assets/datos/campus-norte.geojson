@@ -3521,6 +3521,7 @@
         "tipo": "edificio",
         "id": "I",
         "nombre": "Pabellón I · Biblioteca",
+        "corto": "Biblioteca",
         "pisos": [
           1,
           2,
@@ -4239,6 +4240,7 @@
         "tipo": "edificio",
         "id": "COM1",
         "nombre": "Comedor central",
+        "corto": "Comedor",
         "pisos": [
           1
         ]
@@ -4341,6 +4343,7 @@
         "tipo": "edificio",
         "id": "COM2",
         "nombre": "Comedor norte",
+        "corto": "Comedor",
         "pisos": [
           1
         ]
@@ -4421,6 +4424,7 @@
         "tipo": "edificio",
         "id": "SB",
         "nombre": "Starbucks",
+        "corto": "Café",
         "pisos": [
           1
         ]

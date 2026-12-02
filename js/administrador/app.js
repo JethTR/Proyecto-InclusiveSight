@@ -1,8 +1,9 @@
-// Arranque de panel.html: comprueba la sesión del panel, pone el nombre del usuario y el contador de alertas,
-// conecta "Cerrar sesión" y arranca el router compartido.
+// Arranque de panel.html: comprueba la sesión del panel, pone el nombre del usuario, el campus que se administra
+// y el contador de alertas, conecta "Cerrar sesión" y arranca el router compartido.
 
 import { usuarioActual, cerrarSesion } from '../compartido/servicios/cuenta.js';
 import { cargarCampus } from '../compartido/servicios/campus.js';
+import { usarClaveSede, cargarSedes, sedeElegida, elegirSede } from '../compartido/servicios/sedes.js';
 import { iniciarCampos } from '../compartido/componentes/campo.js';
 import { iniciarInterruptores } from '../compartido/componentes/interruptor.js';
 import { llenar } from '../compartido/componentes/plantillas.js';
@@ -19,6 +20,20 @@ const VISTAS = {
   mapa: { funcion: 'mapa' },
 };
 
+// El panel recuerda su propio campus: elegir uno aquí no cambia el de la app del estudiante
+usarClaveSede('sede-panel');
+
+/** Selector de campus (arriba, en todas las pantallas): al cambiarlo se recarga el panel con ese campus. */
+async function iniciarSelectorCampus() {
+  const selector = document.getElementById('campus-panel');
+  const [sedes, actual] = await Promise.all([cargarSedes(), sedeElegida()]);
+  selector.replaceChildren(...sedes.map((sede) => new Option(sede.nombre, sede.id, false, sede.id === actual.id)));
+  selector.addEventListener('change', () => {
+    elegirSede(selector.value);
+    location.reload();
+  });
+}
+
 const usuario = usuarioActual('panel');
 if (!usuario || usuario.rol !== 'administrador') {
   location.replace('index.html');
@@ -34,6 +49,7 @@ if (!usuario || usuario.rol !== 'administrador') {
   actualizarAlertas();
   document.addEventListener('campus-cambiado', actualizarAlertas);
 
+  iniciarSelectorCampus();
   iniciarCampos();
   iniciarInterruptores();
   document.addEventListener('click', (evento) => {

@@ -240,12 +240,7 @@
 }
 
 /* ===== W2 / 3.5 · Información del destino ===== */
-/* En celular (3.5) no hay mapa: solo en escritorio (W2) */
-@media (max-width: 899px) {
-  #vista-destino .tarjeta-mapa {
-    display: none;
-  }
-}
+/* El mapa del destino se ve en celular (3.5, debajo de los datos) y en escritorio (W2, al lado) */
 
 .datos {
   display: flex;

@@ -1318,7 +1318,7 @@ dialog h2 {
 .mapa-lienzo {
   display: flex;
   flex-direction: column;
-  height: 460px;
+  height: min(460px, 65vh);
   overflow: hidden;
   border-radius: var(--radio-m);
   background: var(--color-mapa);
@@ -1366,7 +1366,23 @@ dialog h2 {
 
 .mapa-grupo {
   display: flex;
+  flex: none;
   gap: 4px;
+}
+
+/* Pisos: «Piso» y un botón por número. Si no caben (la biblioteca tiene 7), siguen en la línea de abajo */
+.mapa-grupo.mapa-pisos {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.mapa-grupo-titulo {
+  margin-right: var(--espacio-1);
+  color: var(--color-texto-superficie);
+  font-size: var(--texto-m);
+  font-weight: 700;
 }
 
 .mapa-controles .mapa-grupo:first-child {
@@ -1374,6 +1390,8 @@ dialog h2 {
 }
 
 .mapa-boton {
+  flex: none;
+  white-space: nowrap;
   min-width: var(--tactil);
   min-height: var(--tactil);
   padding: 0 var(--espacio-3);

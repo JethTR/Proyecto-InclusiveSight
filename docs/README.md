@@ -160,7 +160,7 @@ Por eso el backend opcional (API en Node.js sin frameworks, base de datos SQLite
 - Cerca de mí sin ubicación: se informa el problema y se sugiere acercarse a un ingreso o pasillo principal (HU-0024).
 - "Ayuda" en el inicio (M1) abre una página propia, `pages/estudiante/ayuda.html`, y no la aplicación.
 - La ruta guiada se puede iniciar también en escritorio, tomando como modelo la versión móvil.
-- Varios campus: el estudiante elige entre Campus Central y Campus Norte («Cambiar campus» en el inicio o Ajustes → Campus). El Campus Norte tiene una rotonda frente a la entrada, los pabellones A al H (9 aulas cada uno, con códigos como B-012: piso 1, aula 2), aulas magnas, laboratorios, comedores, Starbucks y la biblioteca de 7 pisos en el Pabellón I. El panel edita solo el campus principal. Detalle en [`estudiante.md`](estudiante.md#varios-campus).
+- Varios campus: el estudiante elige entre Campus Central y Campus Norte («Cambiar campus» en el inicio o Ajustes → Campus). El Campus Norte tiene una rotonda frente a la entrada, los pabellones A al H (9 aulas cada uno, con códigos como B-012: piso 1, aula 2), aulas magnas, laboratorios, comedores, Starbucks y la biblioteca de 7 pisos en el Pabellón I. El panel del coordinador elige qué campus administra (selector arriba, en todas sus pantallas). Detalle en [`estudiante.md`](estudiante.md#varios-campus).
 - Alarma sonora en lugar de la vibración: por defecto se usa donde el dispositivo no puede vibrar (iPhone, computadoras), y se puede elegir vibración, alarma o ambas.
 - El invitado también ve Mis rutas, Avisos y Cuenta. Al abrirlas aparece un aviso que explica para qué sirve la cuenta, con «Crear cuenta» e «Iniciar sesión»; al terminar, vuelve a esa sección.
 

@@ -45,7 +45,7 @@ function filtrar() {
   return [...lista].sort((a, b) => (a.distancia ?? Infinity) - (b.distancia ?? Infinity) || a.nombre.localeCompare(b.nombre));
 }
 
-/** W1: en escritorio, la tarjeta del mapa muestra el primer resultado (o la ruta más reciente). */
+/** W1: la tarjeta del mapa (al lado en escritorio, debajo de la lista en celular) muestra el primer resultado (o la ruta más reciente). */
 function mostrarDestinoElegido(d) {
   const tarjeta = $('[data-mensaje="destino-elegido"]');
   tarjeta.hidden = !d;

@@ -45,6 +45,19 @@ function boton(texto, etiqueta, alPulsar) {
   return b;
 }
 
+/** El texto si cabe en "ancho" (unidades del mapa) con el tamaño de las etiquetas, o null. u: unidades por píxel. */
+function cabe(contenido, ancho, u) {
+  if (!contenido) return null;
+  const largo = contenido.length * PX.etiqueta * 0.6 * u; // ancho aproximado de Atkinson Hyperlegible en negrita
+  return largo <= ancho * 0.95 ? contenido : null;
+}
+
+/** Nombres de un edificio, del más largo al más corto: nombre, properties.corto y el id si es una o dos letras (A, I…). */
+function nombresDe(f) {
+  const { nombre, corto, id } = f.properties;
+  return [nombre, corto, String(id ?? '').length <= 2 ? id : null].filter(Boolean);
+}
+
 /** Caja que contiene una lista de puntos [x, y] (en coordenadas del SVG). */
 function caja(puntos) {
   const xs = puntos.map((q) => q[0]);
@@ -190,6 +203,22 @@ function pintar(contenedor, estado) {
   svg.style.setProperty('--pasillo', `${Math.min(24, Math.max(6, 3 / u)) * u}px`);
   svg.style.setProperty('--ruta', `${Math.min(14, Math.max(5, 2 / u)) * u}px`);
 
+  /**
+   * Nombre del destino destacado: arriba del cuadro, o debajo si arriba se sale del mapa. Se corre a los lados
+   * para no cortarse en el borde y, si es más ancho que el mapa, se acorta con «…».
+   */
+  const etiquetaDentro = (nombre, x, y, lado) => {
+    const margen = 6 * u;
+    const anchoLetra = PX.etiqueta * 0.6 * u;
+    const maximo = Math.max(4, Math.floor((vista.w - 2 * margen) / anchoLetra));
+    const contenido = nombre.length > maximo ? `${nombre.slice(0, maximo - 1).trimEnd()}…` : nombre;
+    const mitad = (contenido.length * anchoLetra) / 2;
+    const cx = Math.min(vista.x + vista.w - margen - mitad, Math.max(vista.x + margen + mitad, x));
+    const arriba = y - lado;
+    const cy = arriba - PX.etiqueta * u < vista.y ? y + lado + PX.etiqueta * u : arriba;
+    texto(contenido, [cx, cy], 'mapa-etiqueta', PX.etiqueta);
+  };
+
   const texto = (contenido, [x, y], clase, px) => {
     const t = crear('text', { x, y, class: clase, 'text-anchor': 'middle' }, svg);
     t.style.fontSize = `${px * u}px`;
@@ -231,27 +260,45 @@ function pintar(contenedor, estado) {
   }
   cerrarTramo();
 
-  // Nombres de los edificios encima de los pasillos y de la ruta
-  for (const f of elementos(mapa, 'edificio')) {
-    const anillo = f.geometry.coordinates[0].slice(0, -1).map((c) => p(xy(c)));
-    const cx = anillo.reduce((s, q) => s + q[0], 0) / anillo.length;
-    const cy = Math.min(...anillo.map((q) => q[1])) + PX.etiqueta * 1.4 * u;
-    texto(f.properties.nombre, [cx, cy], 'mapa-etiqueta', PX.etiqueta);
-  }
-
   for (const f of elementos(mapa, 'zona')) {
     const anillo = f.geometry.coordinates[0].slice(0, -1).map((c) => p(xy(c)));
-    const cx = anillo.reduce((s, q) => s + q[0], 0) / anillo.length;
-    const cy = anillo.reduce((s, q) => s + q[1], 0) / anillo.length + PX.etiqueta * 0.35 * u;
-    texto(f.properties.nombre, [cx, cy], 'mapa-etiqueta', PX.etiqueta);
+    const { minX, maxX, minY, maxY } = caja(anillo);
+    const nombre = cabe(f.properties.nombre, (maxX - minX) * 1.6, u);
+    if (nombre) texto(nombre, [(minX + maxX) / 2, (minY + maxY) / 2 + PX.etiqueta * 0.35 * u], 'mapa-etiqueta', PX.etiqueta);
   }
 
+  // Destinos del piso. Con el mapa alejado, un destino que quedaría encima de otro no se dibuja (aparece al
+  // acercar): así el mapa no se llena de cuadros montados. El destino destacado siempre se dibuja, al final.
+  const lado = PX.destino * u;
+  const dibujados = [];
+  let elegido = null;
   for (const f of elementos(mapa, 'destino').filter((f) => f.properties.piso === piso)) {
     const [x, y] = p(xy(f.geometry.coordinates));
-    const lado = PX.destino * u;
-    const clase = f.properties.id === destacar ? 'mapa-destino mapa-destacado' : 'mapa-destino';
-    crear('rect', { x: x - lado / 2, y: y - lado / 2, width: lado, height: lado, rx: lado / 4, class: clase }, svg);
-    if (f.properties.id === destacar) texto(f.properties.nombre, [x, y - lado], 'mapa-etiqueta', PX.etiqueta);
+    if (f.properties.id === destacar) {
+      elegido = { x, y, nombre: f.properties.nombre };
+      continue;
+    }
+    if (dibujados.some((q) => Math.abs(q[0] - x) < lado * 2 && Math.abs(q[1] - y) < lado * 2)) continue;
+    dibujados.push([x, y]);
+    crear('rect', { x: x - lado / 2, y: y - lado / 2, width: lado, height: lado, rx: lado / 4, class: 'mapa-destino' }, svg);
+  }
+
+  // Nombres de los edificios encima de los pasillos, la ruta y los destinos. Si el nombre no cabe en el edificio
+  // con el zoom actual, se usa uno más corto ("Biblioteca" o "I" en vez de "Pabellón I · Biblioteca"); si tampoco cabe, no se escribe (así los textos
+  // no se montan unos sobre otros en pantallas angostas). Al acercar el mapa vuelven a aparecer completos.
+  for (const f of elementos(mapa, 'edificio')) {
+    const anillo = f.geometry.coordinates[0].slice(0, -1).map((c) => p(xy(c)));
+    const { minX, maxX, minY, maxY } = caja(anillo);
+    if (maxY - minY < PX.etiqueta * 1.6 * u) continue;
+    const nombre = nombresDe(f).find((n) => cabe(n, maxX - minX, u));
+    if (!nombre) continue;
+    // Al centro del edificio, sobre su pasillo: ahí no tapa las puertas de las aulas
+    texto(nombre, [(minX + maxX) / 2, (minY + maxY) / 2 + PX.etiqueta * 0.35 * u], 'mapa-etiqueta', PX.etiqueta);
+  }
+
+  if (elegido) {
+    crear('rect', { x: elegido.x - lado / 2, y: elegido.y - lado / 2, width: lado, height: lado, rx: lado / 4, class: 'mapa-destino mapa-destacado' }, svg);
+    etiquetaDentro(elegido.nombre, elegido.x, elegido.y, lado);
   }
 
   // Inicio de la ruta (tu ubicación)
@@ -356,11 +403,17 @@ function controles(contenedor, estado) {
   const pisos = [...new Set(estado.opciones.pisos ?? [])].sort((a, b) => a - b);
   if (pisos.length > 1) {
     const grupo = document.createElement('div');
-    grupo.className = 'mapa-grupo';
+    grupo.className = 'mapa-grupo mapa-pisos';
     grupo.setAttribute('role', 'group');
     grupo.setAttribute('aria-label', 'Piso del mapa');
+    const titulo = document.createElement('span');
+    titulo.className = 'mapa-grupo-titulo';
+    titulo.setAttribute('aria-hidden', 'true');
+    titulo.textContent = 'Piso';
+    grupo.append(titulo);
     for (const n of pisos) {
-      const b = boton(`Piso ${n}`, null, () => {
+      // Se ve solo el número (el grupo dice «Piso»); el lector de pantalla oye «Piso 3»
+      const b = boton(String(n), `Piso ${n}`, () => {
         estado.piso = n;
         pintarConFoco(contenedor, estado, `piso-${n}`);
       });

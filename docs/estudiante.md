@@ -61,7 +61,7 @@ La app puede mostrar más de un campus. La lista está en `assets/datos/sedes.js
 - **Biblioteca (Pabellón I):** piso 1, préstamo de computadoras y atención; pisos 2 a 5, salas de lectura (2 Ingeniería y tecnología, 3 Ciencias de la salud, 4 Negocios, economía y derecho, 5 Humanidades, arte y comunicaciones); pisos 6 y 7, cubículos de estudio. Tiene ascensor del piso 1 al 7 y escaleras entre cada piso.
 - **Elegir el campus:** «Cambiar campus» en el inicio, o Ajustes → Campus. Se guarda en el dispositivo (con o sin cuenta) y la app se recarga para usar los destinos y el mapa del nuevo campus.
 - Los favoritos y recientes se guardan por destino: solo aparecen los del campus elegido, y vuelven al regresar a ese campus.
-- El panel del coordinador edita solo el campus principal (el primero de `sedes.json`).
+- El panel del coordinador elige qué campus administra (selector arriba). Lo que guarda de un campus lo usa la app del estudiante cuando está en ese campus.
 - El Campus Norte se generó con un script a partir de un plano en metros; para cambiarlo se edita el GeoJSON (por ejemplo en geojson.io) y se vuelve a cargar.
 
 ## Vibración o alarma sonora

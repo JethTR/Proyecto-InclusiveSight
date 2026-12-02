@@ -1,12 +1,12 @@
-// Campus (sedes) que puede elegir el estudiante. La lista está en assets/datos/sedes.json:
-// cada sede tiene su mapa GeoJSON y su archivo de categorías, avisos y ubicación simulada.
-// El campus elegido se guarda en este dispositivo (con o sin cuenta).
-// El primero de la lista es el campus principal: es el que edita el panel del coordinador.
+// Campus (sedes). La lista está en assets/datos/sedes.json: cada sede tiene su mapa GeoJSON y su archivo de
+// categorías, avisos y ubicación simulada. El primero de la lista es el campus principal (el que se abre si no se
+// eligió otro). Cada aplicación guarda en este dispositivo el campus con el que trabaja: la app del estudiante en
+// "sede" y el panel del coordinador en "sede-panel" (usarClaveSede), así elegir uno no cambia el otro.
 
 import { leer, guardar } from './almacenamiento.js';
 
 const URL_SEDES = new URL('../../../assets/datos/sedes.json', import.meta.url);
-const CLAVE = 'sede';
+let clave = 'sede';
 // sessionStorage: mensaje que se dice después de recargar la app por un cambio de campus
 export const AVISO_CAMBIO_SEDE = 'inclusivesight:sede-cambiada';
 
@@ -23,10 +23,15 @@ export function cargarSedes() {
   return carga;
 }
 
+/** El panel guarda su campus aparte del de la app del estudiante. Se llama al arrancar la aplicación. */
+export function usarClaveSede(nueva) {
+  clave = nueva;
+}
+
 /** Sede elegida en este dispositivo, o la principal si no se eligió ninguna (o ya no existe). */
 export async function sedeElegida() {
   const sedes = await cargarSedes();
-  return sedes.find((s) => s.id === leer(CLAVE)) ?? sedes[0];
+  return sedes.find((s) => s.id === leer(clave)) ?? sedes[0];
 }
 
 export async function esPrincipal(sede) {
@@ -34,7 +39,7 @@ export async function esPrincipal(sede) {
 }
 
 export function elegirSede(id) {
-  guardar(CLAVE, id);
+  guardar(clave, id);
 }
 
 /** Dirección de un archivo de assets/datos/ (el mapa o los datos de una sede). */

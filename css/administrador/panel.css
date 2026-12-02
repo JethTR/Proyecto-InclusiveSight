@@ -21,6 +21,38 @@
   font-size: var(--texto-m);
 }
 
+/* Campus que se administra: una píldora con el mismo borde que el usuario */
+.panel-campus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil);
+  margin: 0;
+  padding: 0 var(--espacio-2) 0 var(--espacio-4);
+  border: 2px solid var(--color-superficie);
+  border-radius: var(--radio-pildora);
+}
+
+.panel-campus select {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--texto-m);
+  font-weight: 700;
+}
+
+.panel-campus select:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.panel-campus option {
+  color: var(--color-texto-superficie);
+}
+
 .panel-usuario {
   display: inline-flex;
   align-items: center;

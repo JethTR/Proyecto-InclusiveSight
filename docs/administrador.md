@@ -78,7 +78,7 @@ Ejemplo mínimo:
 
 El mapa de ejemplo completo (edificios A, B y C del mockup) está en `assets/datos/campus.geojson`.
 
-**Varios campus:** la app del estudiante puede elegir entre los campus de `assets/datos/sedes.json` (por ahora, Campus Central y Campus Norte; ver [estudiante.md](estudiante.md#varios-campus)). El panel trabaja con el **primero de la lista** (el campus principal): lo que se guarda o se exporta desde el panel solo cambia ese campus. Para cambiar otro campus se edita su archivo `.geojson` en `assets/datos/`.
+**Varios campus:** la lista de campus está en `assets/datos/sedes.json` (por ahora, Campus Central y Campus Norte; ver [estudiante.md](estudiante.md#varios-campus)). Arriba, en todas las pantallas del panel (celular y escritorio), un selector indica qué campus se administra: Resumen, Puntos de referencia y Mapa del campus son de ese campus. Se recuerda en el navegador por separado del campus que eligió la app del estudiante. Los cambios se guardan por campus en el navegador (`inclusivesight:campus` para el principal, `inclusivesight:campus:<id>` para los demás) y la app del estudiante los usa al estar en ese campus. «Exportar» descarga el archivo de ese campus (por ejemplo `campus-norte.geojson`) para reemplazarlo en `assets/datos/`.
 
 ## Cálculo de rutas (A\*)
 

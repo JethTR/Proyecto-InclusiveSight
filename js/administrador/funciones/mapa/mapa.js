@@ -19,6 +19,7 @@ const NOMBRES_RESUMEN = {
   ascensor: 'Ascensores',
   destino: 'Destinos',
   punto: 'Puntos de referencia',
+  zona: 'Zonas al aire libre (rotonda, plazas)',
 };
 const MAX_ERRORES = 10;
 
@@ -34,9 +35,10 @@ const seccion = () => $('#vista-mapa');
 function pintarArchivo() {
   const { resumen } = validarMapa(campus.mapa);
   llenar(seccion(), {
-    'origen-mapa': hayCambiosGuardados()
-      ? 'Mapa guardado en este navegador. Expórtalo para publicarlo en el repositorio.'
-      : 'Mapa de ejemplo del repositorio (assets/datos/campus.geojson).',
+    'origen-mapa': hayCambiosGuardados(campus.sede)
+      ? `Mapa de ${campus.sede.nombre} guardado en este navegador. Expórtalo para publicarlo en el repositorio.`
+      : `Mapa de ${campus.sede.nombre} del repositorio (assets/datos/${campus.sede.mapa}).`,
+    'archivo-mapa-nombre': campus.sede.mapa,
   });
   const filas = Object.entries(NOMBRES_RESUMEN).flatMap(([tipo, nombre]) => {
     const dt = document.createElement('dt');
@@ -110,7 +112,7 @@ function mostrarErrores(lista) {
 async function restablecer(boton) {
   const respuesta = await abrirDialogo($('#dialogo-restablecer'), boton);
   if (respuesta !== 'restablecer') return;
-  restablecerCampus();
+  restablecerCampus(campus.sede);
   campus = await cargarCampus();
   avisarCambio();
   seleccion = { edificio: undefined, piso: 1 };
@@ -253,7 +255,7 @@ export function iniciar() {
     }
     if (evento.target.closest('[data-accion="exportar-mapa"]')) {
       exportarMapa(campus);
-      anunciar('Se descargó campus.geojson.');
+      anunciar(`Se descargó ${campus.sede.mapa}.`);
       return;
     }
     const restablecerBoton = evento.target.closest('[data-accion="restablecer-mapa"]');
