@@ -51,7 +51,7 @@ function mostrarDestinoElegido(d) {
   tarjeta.hidden = !d;
   if (!d) {
     dibujarMapa($('#vista-buscar .mapa-lienzo'), datos.mapa, { piso: 1, encuadrar: false });
-    llenar($('#vista-buscar .tarjeta-mapa'), { 'mapa-descripcion': 'Mapa de todo el campus.' });
+    llenar($('#vista-buscar .tarjeta-mapa'), { 'mapa-descripcion': `Mapa de todo el ${datos.sede?.nombre ?? 'campus'}.` });
     return;
   }
   llenar(tarjeta, { 'destino-nombre': d.nombre, 'destino-detalle': [detalleDe(d), d.tiempo ? `${d.tiempo} min` : null].filter(Boolean).join(' · ') });

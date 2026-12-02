@@ -1402,6 +1402,13 @@ dialog h2 {
   outline-offset: 2px;
 }
 
+.mapa-zona {
+  fill: #cfe3c4;
+  stroke: #8fae80;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
 .mapa-edificio {
   fill: #dde3ef;
   stroke: #9faac4;

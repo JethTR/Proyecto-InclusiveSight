@@ -9,6 +9,8 @@
 //   ascensor   Point        { pisos: [1, 2, 3] }
 //   destino    Point        { id, nombre, categoria, edificio, piso, llegada?, punto? }
 //   punto      Point        { id, tecnologia: "BLE"|"NFC", edificio, piso, referencia, mensaje?, activo, bateria?, ultima_senal? }
+//   zona       Polygon      { id, nombre }              Área al aire libre que solo se dibuja (rotonda, plaza, jardín).
+//                                                       Para caminar por ella hacen falta pasillos.
 //
 // Los destinos, puntos, ascensores y extremos de escaleras se conectan solos al pasillo más cercano de su piso.
 // La documentación completa está en docs/administrador.md.
@@ -20,6 +22,7 @@ const GEOMETRIAS = {
   ascensor: ['Point'],
   destino: ['Point'],
   punto: ['Point'],
+  zona: ['Polygon'],
 };
 
 export const TIPOS = Object.keys(GEOMETRIAS);
@@ -53,7 +56,7 @@ export function validarMapa(mapa) {
     }
     resumen[tipo] += 1;
     const p = f.properties;
-    if (['edificio', 'destino', 'punto'].includes(tipo)) {
+    if (['edificio', 'destino', 'punto', 'zona'].includes(tipo)) {
       if (!p.id) errores.push(`${n} (${tipo}): falta properties.id.`);
       else if (ids.has(`${tipo}:${p.id}`)) errores.push(`${n} (${tipo}): el id «${p.id}» está repetido.`);
       else ids.add(`${tipo}:${p.id}`);

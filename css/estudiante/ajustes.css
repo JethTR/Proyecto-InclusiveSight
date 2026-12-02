@@ -131,3 +131,9 @@
   position: absolute;
   left: 33.333%;
 }
+
+/* Explicación corta debajo del nombre de un grupo de opciones o de un nivel */
+.campo-etiqueta .campo-ayuda {
+  display: block;
+  font-weight: 400;
+}

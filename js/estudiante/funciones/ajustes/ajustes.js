@@ -1,16 +1,19 @@
-// Vistas ajustes (7.1), modo-guia (7.2), intensidad (7.2, intensidad de vibración) e instrucciones (7.3).
+// Vistas ajustes (7.1), modo-guia (7.2), intensidad (7.2, vibración y alarma), instrucciones (7.3) y campus.
 // En la web se usa la misma estructura que en el celular: la lista de 7.1 lleva a cada pantalla.
 // - Modo de guía: voz y vibración, solo vibración o solo voz.
-// - Intensidad de vibración: tipo de pulso (largo, medio, suave) y la barra de intensidad.
+// - Vibración y alarma: cómo avisar (vibración, alarma sonora o ambas), tono de la alarma, tipo de pulso
+//   (largo, medio, suave) y la barra de intensidad (en la alarma es el volumen).
 // - Instrucciones: nivel de detalle y velocidad de la voz (x0.5 a x2).
+// - Campus: en qué campus está la persona (cambia destinos, mapa y rutas; la app se recarga).
 // Las vistas comparten este archivo porque editan los mismos datos (js/estudiante/servicios/preferencias.js).
 // El invitado también puede cambiarlas: se guardan solo en este dispositivo.
 
 import { anunciar } from '../../../compartido/servicios/anuncios.js';
-import { llenar } from '../../../compartido/componentes/plantillas.js';
+import { llenar, clonar } from '../../../compartido/componentes/plantillas.js';
+import { cargarSedes, sedeElegida, elegirSede, AVISO_CAMBIO_SEDE } from '../../../compartido/servicios/sedes.js';
 import { NOMBRES, multiplicador, leerPreferencias, guardarPreferencias } from '../../servicios/preferencias.js';
 import { leerContacto } from '../../servicios/contacto-emergencia.js';
-import { vibrar, motivoSinVibracion, PATRONES } from '../../servicios/vibracion.js';
+import { avisar, avisoElegido, motivoSinVibracion, PATRONES } from '../../servicios/vibracion.js';
 import { decir, puedeHablar } from '../../servicios/voz.js';
 
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
@@ -54,13 +57,20 @@ function ponerNivel(control, valor) {
 
 /* ===== Cargar valores en cada vista ===== */
 
+/** "Alarma sonora · tono medio · intensidad media" o "Vibración · pulso medio · intensidad media". */
+function resumenAviso(p) {
+  const aviso = avisoElegido(p);
+  const detalle = aviso === 'vibracion' ? NOMBRES.pulso[p.pulso] : NOMBRES.tono[p.tono];
+  return `${NOMBRES.aviso[aviso]} · ${detalle.toLowerCase()} · intensidad ${NOMBRES.intensidad[p.intensidad].toLowerCase()}`;
+}
+
 function mostrarAjustes() {
   const p = leerPreferencias();
   const contacto = leerContacto();
 
   llenar($('#vista-ajustes'), {
     'ajuste-modo': NOMBRES.modo[p.modo],
-    'ajuste-intensidad': `${NOMBRES.pulso[p.pulso]} · intensidad ${NOMBRES.intensidad[p.intensidad].toLowerCase()}`,
+    'ajuste-intensidad': resumenAviso(p),
     'ajuste-instrucciones': `${NOMBRES.detalle[p.detalle]} · velocidad ${NOMBRES.velocidad(p.velocidadVoz).toLowerCase()} (${multiplicador(p.velocidadVoz)})`,
     'ajuste-contacto': contacto?.nombre ?? '',
   });
@@ -72,9 +82,23 @@ function mostrarModoGuia() {
 
 function mostrarIntensidad() {
   const p = leerPreferencias();
-  marcarRadio($('[data-formulario="intensidad"]'), 'pulso', p.pulso);
+  const formulario = $('[data-formulario="intensidad"]');
+  marcarRadio(formulario, 'aviso', avisoElegido(p));
+  marcarRadio(formulario, 'tono', p.tono);
+  marcarRadio(formulario, 'pulso', p.pulso);
   ponerNivel($('#nivel-intensidad'), p.intensidad);
+  actualizarAviso();
   ocultarPrueba('prueba-vibracion');
+}
+
+/** El tono solo se ve si hay alarma; si se eligió vibración y el dispositivo no vibra, se recomienda la alarma. */
+function actualizarAviso() {
+  const aviso = radioElegido($('[data-formulario="intensidad"]'), 'aviso');
+  $('[data-mensaje="tono-alarma"]').hidden = aviso === 'vibracion';
+  const motivo = aviso === 'alarma' ? null : motivoSinVibracion();
+  const nota = $('[data-mensaje="sin-vibracion-ajuste"]');
+  nota.hidden = !motivo;
+  nota.textContent = motivo ? `${motivo} Te recomendamos la alarma sonora.` : '';
 }
 
 function mostrarInstrucciones() {
@@ -99,6 +123,8 @@ function guardarModoGuia(evento) {
 function guardarIntensidad(evento) {
   evento.preventDefault();
   guardarPreferencias({
+    aviso: radioElegido(evento.currentTarget, 'aviso'),
+    tono: radioElegido(evento.currentTarget, 'tono'),
     pulso: radioElegido(evento.currentTarget, 'pulso'),
     intensidad: Number($('#nivel-intensidad').value),
   });
@@ -134,22 +160,33 @@ function ocultarPrueba(nombre) {
 }
 
 function probarVibracion() {
-  const pulso = radioElegido($('[data-formulario="intensidad"]'), 'pulso') ?? 'medio';
+  const formulario = $('[data-formulario="intensidad"]');
+  const aviso = radioElegido(formulario, 'aviso') ?? avisoElegido();
+  const tono = radioElegido(formulario, 'tono') ?? 'medio';
+  const pulso = radioElegido(formulario, 'pulso') ?? 'medio';
   const intensidad = Number($('#nivel-intensidad').value);
   const eleccion = `${NOMBRES.pulso[pulso].toLowerCase()}, intensidad ${NOMBRES.intensidad[intensidad].toLowerCase()}`;
-  const motivo = motivoSinVibracion();
-  if (motivo) {
+  // CA065: al elegir el pulso, la intensidad o el tono se reproduce un patrón de prueba
+  const { vibro, sono } = avisar('prueba', { forzar: true, aviso, pulso, intensidad, tono });
+  const pitidos = PATRONES.prueba.detalle.replace('pulso', 'pitido');
+
+  if (!vibro && !sono) {
+    const motivo = motivoSinVibracion();
     // El ícono se mueve para mostrar la prueba aunque no se sienta
-    mostrarPrueba('prueba-vibracion', `${motivo} La prueba es ${PATRONES.prueba.detalle} con ${eleccion}.`, { activa: true });
+    mostrarPrueba('prueba-vibracion', motivo && aviso === 'vibracion'
+      ? `${motivo} Elige «Alarma sonora» para recibir los avisos con sonido.`
+      : 'El dispositivo no aceptó vibrar ni sonar. Toca la pantalla, sube el volumen y vuelve a tocar «Probar aviso».', { activa: true });
     return;
   }
-  // CA065: al elegir el pulso o la intensidad se reproduce un patrón de prueba
-  const vibro = vibrar('prueba', { forzar: true, pulso, intensidad });
-  // Igual que en la guía: la vibración va acompañada de voz, así quien no ve la pantalla sabe qué se está probando
-  if (vibro) decir(`Probando ${eleccion}.`, { forzar: true });
-  mostrarPrueba('prueba-vibracion', vibro
-    ? `Vibrando: ${PATRONES.prueba.detalle}, ${eleccion}. Si no lo sientes, revisa que la vibración del celular esté activada, que no esté en silencio total ni en ahorro de batería.`
-    : 'El celular no aceptó vibrar. Revisa que la vibración esté activada y vuelve a tocar «Probar vibración».', { activa: vibro });
+  const partes = [];
+  if (vibro) partes.push(`Vibrando: ${PATRONES.prueba.detalle}, ${eleccion}.`);
+  if (sono) partes.push(`Alarma: ${pitidos}, ${NOMBRES.tono[tono].toLowerCase()}, ${eleccion}.`);
+  if (vibro) partes.push('Si no lo sientes, revisa que la vibración del celular esté activada y que no esté en ahorro de batería.');
+  if (sono) partes.push('Si no lo oyes, sube el volumen.');
+  if (aviso !== 'alarma' && !vibro && motivoSinVibracion()) partes.push(motivoSinVibracion());
+  mostrarPrueba('prueba-vibracion', partes.join(' '), { activa: true });
+  // Igual que en la guía: el aviso va acompañado de voz. Con alarma, la voz espera a que terminen los pitidos
+  setTimeout(() => decir(`Probando ${sono ? NOMBRES.aviso[aviso].toLowerCase() : 'vibración'}, ${eleccion}.`, { forzar: true }), sono ? 1800 : 0);
 }
 
 function escucharEjemplo() {
@@ -170,16 +207,54 @@ function escucharEjemplo() {
   });
 }
 
+/* ===== Campus ===== */
+
+async function mostrarCampus() {
+  const [sedes, actual] = await Promise.all([cargarSedes(), sedeElegida()]);
+  const lista = $('[data-lista="sedes"]');
+  for (const opcion of lista.querySelectorAll('.opcion')) opcion.remove();
+  for (const sede of sedes) {
+    const copia = clonar('sede', { 'sede-nombre-opcion': sede.nombre, 'sede-detalle': sede.detalle ?? '' });
+    const radio = copia.querySelector('input');
+    radio.value = sede.id;
+    radio.checked = sede.id === actual.id;
+    lista.append(copia);
+  }
+}
+
+/** Guarda el campus y recarga la app: así todas las funciones usan los destinos y el mapa del nuevo campus. */
+async function guardarCampus(evento) {
+  evento.preventDefault();
+  const id = radioElegido(evento.currentTarget, 'sede');
+  const actual = await sedeElegida();
+  if (!id || id === actual.id) {
+    confirmar();
+    location.hash = '#buscar';
+    return;
+  }
+  const sede = (await cargarSedes()).find((s) => s.id === id);
+  elegirSede(id);
+  try {
+    sessionStorage.setItem(AVISO_CAMBIO_SEDE, `Ahora estás en ${sede.nombre}. Los destinos y el mapa son de este campus.`);
+  } catch {
+    // Sin sessionStorage solo se pierde el aviso
+  }
+  location.replace(`${location.pathname}${location.search}#buscar`);
+  location.reload();
+}
+
 /* ===== Conexión con el router ===== */
 
 export function iniciar() {
   $('[data-formulario="modo-guia"]').addEventListener('submit', guardarModoGuia);
   $('[data-formulario="intensidad"]').addEventListener('submit', guardarIntensidad);
   $('[data-formulario="instrucciones"]').addEventListener('submit', guardarInstrucciones);
+  $('[data-formulario="campus"]').addEventListener('submit', guardarCampus);
 
-  // Al elegir otro tipo de pulso se prueba al instante
+  // Al elegir otra forma de aviso, otro tono o tipo de pulso se prueba al instante
   $('[data-formulario="intensidad"]').addEventListener('change', (evento) => {
-    if (evento.target.name === 'pulso') probarVibracion();
+    if (evento.target.name === 'aviso') actualizarAviso();
+    if (['aviso', 'tono', 'pulso'].includes(evento.target.name)) probarVibracion();
   });
 
   // Botones − y + de los niveles
@@ -209,4 +284,5 @@ export function mostrar({ vista }) {
   else if (vista === 'modo-guia') mostrarModoGuia();
   else if (vista === 'intensidad') mostrarIntensidad();
   else if (vista === 'instrucciones') mostrarInstrucciones();
+  else if (vista === 'campus') mostrarCampus();
 }

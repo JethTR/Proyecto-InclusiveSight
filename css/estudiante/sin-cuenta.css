@@ -1,0 +1,27 @@
+/* Vista sin-cuenta: aviso para el invitado en Mis rutas, Avisos y Cuenta. Una columna, igual en celular y en la web. */
+
+#vista-sin-cuenta .contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-4);
+  max-width: var(--contenido-movil);
+}
+
+.aviso-cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+.aviso-cuenta-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: var(--color-texto-superficie);
+  font-size: 32px;
+}

@@ -1,7 +1,10 @@
-// Patrones de vibración (HU-0015, HU-0017, HU-0028) con la Vibration API.
-// Funciona en Android; en computadoras e iPhone el navegador no vibra y vibrar() devuelve false.
+// Patrones de vibración (HU-0015, HU-0017, HU-0028) con la Vibration API, o con una alarma sonora.
+// La vibración funciona en Android; en computadoras e iPhone el navegador no vibra. Por eso cada aviso (avisar)
+// puede salir como vibración, como alarma sonora (js/estudiante/servicios/alarma.js) o las dos, según lo elegido
+// en Ajustes → Vibración y alarma. Si no se eligió nada, vibra cuando el dispositivo puede y, si no, suena la alarma.
 
 import { leerPreferencias } from './preferencias.js';
+import { sonar, puedeSonar } from './alarma.js';
 
 // Duraciones en milisegundos: vibra, pausa, vibra...
 export const PATRONES = {
@@ -44,25 +47,54 @@ export function puedeVibrar() {
   return motivoSinVibracion() === null;
 }
 
+/** "vibracion", "alarma" o "ambas": lo elegido en ajustes o, si no se eligió, lo que puede hacer el dispositivo. */
+export function avisoElegido(preferencias = leerPreferencias()) {
+  return preferencias.aviso ?? (puedeVibrar() ? 'vibracion' : 'alarma');
+}
+
+/** Duraciones del patrón con el tipo de pulso y la intensidad elegidos (las usan la vibración y la alarma). */
+function duraciones(patron, pulso, nivel) {
+  const esRiesgo = patron === 'riesgo';
+  const factor = esRiesgo ? 1 : (DURACION[pulso] ?? 1) * (FUERZA[nivel] ?? 1);
+  const pausa = esRiesgo ? 1 : PAUSA[nivel] ?? 1;
+  return PATRONES[patron].ms.map((d, i) => (i % 2 === 0
+    ? Math.max(MINIMO_MS, Math.round(d * factor))
+    : Math.round(d * pausa)));
+}
+
 /**
- * Vibra con un patrón. Respeta el modo "solo voz", el tipo de pulso y la intensidad elegidos, salvo en la alerta
- * de riesgo, que siempre vibra continua y al máximo (CA066, CA075). forzar: vibra aunque el modo sea "solo voz"
- * (prácticas y pruebas). pulso e intensidad: los que se están probando en ajustes, antes de guardarlos.
+ * Avisa con un patrón por vibración, alarma sonora o ambas. Respeta el modo "solo voz", el tipo de pulso,
+ * la intensidad y el tono elegidos, salvo en la alerta de riesgo, que siempre avisa (CA066, CA075).
+ * forzar: avisa aunque el modo sea "solo voz" (prácticas y pruebas).
+ * aviso, pulso, intensidad y tono: los que se están probando en ajustes, antes de guardarlos.
+ * Devuelve { vibro, sono }: si el navegador aceptó vibrar y si pudo sonar.
+ */
+export function avisar(patron, { forzar = false, aviso, pulso, intensidad, tono } = {}) {
+  const resultado = { vibro: false, sono: false };
+  if (!PATRONES[patron]) return resultado;
+  const preferencias = leerPreferencias();
+  if (!forzar && patron !== 'riesgo' && preferencias.modo === 'voz') return resultado;
+  const forma = aviso ?? avisoElegido(preferencias);
+  const nivel = intensidad ?? preferencias.intensidad;
+  if (forma !== 'alarma') resultado.vibro = vibrar(patron, { pulso, intensidad: nivel });
+  if (forma !== 'vibracion' && puedeSonar()) {
+    const ms = duraciones(patron, pulso ?? preferencias.pulso, nivel);
+    resultado.sono = sonar(ms, { tono: tono ?? preferencias.tono, intensidad: nivel, sirena: patron === 'riesgo' });
+  }
+  return resultado;
+}
+
+/**
+ * Solo vibra (sin alarma) con el tipo de pulso y la intensidad indicados o los guardados. La usa avisar(),
+ * que ya revisó el modo de guía. La alerta de riesgo siempre vibra continua y al máximo.
  * Devuelve true si el navegador aceptó vibrar.
  */
-export function vibrar(patron, { forzar = false, pulso, intensidad } = {}) {
-  if (!puedeVibrar() || !PATRONES[patron]) return false;
+function vibrar(patron, { pulso, intensidad } = {}) {
+  if (!puedeVibrar()) return false;
   // El navegador no deja vibrar hasta que la persona toca la página por primera vez
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
   const preferencias = leerPreferencias();
-  const esRiesgo = patron === 'riesgo';
-  if (!forzar && !esRiesgo && preferencias.modo === 'voz') return false;
-  const nivel = intensidad ?? preferencias.intensidad;
-  const factor = esRiesgo ? 1 : (DURACION[pulso ?? preferencias.pulso] ?? 1) * (FUERZA[nivel] ?? 1);
-  const pausa = esRiesgo ? 1 : PAUSA[nivel] ?? 1;
-  const ms = PATRONES[patron].ms.map((d, i) => (i % 2 === 0
-    ? Math.max(MINIMO_MS, Math.round(d * factor))
-    : Math.round(d * pausa)));
+  const ms = duraciones(patron, pulso ?? preferencias.pulso, intensidad ?? preferencias.intensidad);
   // No se llama antes a navigator.vibrate(0): una llamada nueva ya reemplaza la vibración en curso, y cancelar
   // justo antes de vibrar hacía que en algunos Android la segunda orden se perdiera.
   return navigator.vibrate(ms);

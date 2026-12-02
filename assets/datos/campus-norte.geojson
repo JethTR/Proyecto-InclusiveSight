@@ -1,0 +1,4521 @@
+{
+  "type": "FeatureCollection",
+  "name": "Campus Norte (ejemplo) InclusiveSight",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "zona",
+        "id": "rotonda",
+        "nombre": "Rotonda"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9619265,
+              -12.0897286
+            ],
+            [
+              -76.961929,
+              -12.0897099
+            ],
+            [
+              -76.9619364,
+              -12.0896924
+            ],
+            [
+              -76.961948,
+              -12.0896774
+            ],
+            [
+              -76.9619633,
+              -12.0896659
+            ],
+            [
+              -76.961981,
+              -12.0896587
+            ],
+            [
+              -76.962,
+              -12.0896562
+            ],
+            [
+              -76.962019,
+              -12.0896587
+            ],
+            [
+              -76.9620367,
+              -12.0896659
+            ],
+            [
+              -76.962052,
+              -12.0896774
+            ],
+            [
+              -76.9620636,
+              -12.0896924
+            ],
+            [
+              -76.962071,
+              -12.0897099
+            ],
+            [
+              -76.9620735,
+              -12.0897286
+            ],
+            [
+              -76.962071,
+              -12.0897473
+            ],
+            [
+              -76.9620636,
+              -12.0897648
+            ],
+            [
+              -76.962052,
+              -12.0897798
+            ],
+            [
+              -76.9620367,
+              -12.0897913
+            ],
+            [
+              -76.962019,
+              -12.0897985
+            ],
+            [
+              -76.962,
+              -12.089801
+            ],
+            [
+              -76.961981,
+              -12.0897985
+            ],
+            [
+              -76.9619633,
+              -12.0897913
+            ],
+            [
+              -76.961948,
+              -12.0897798
+            ],
+            [
+              -76.9619364,
+              -12.0897648
+            ],
+            [
+              -76.961929,
+              -12.0897473
+            ],
+            [
+              -76.9619265,
+              -12.0897286
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.09
+          ],
+          [
+            -76.962,
+            -12.0898372
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0898372
+          ],
+          [
+            -76.9619449,
+            -12.0898226
+          ],
+          [
+            -76.9619045,
+            -12.0897829
+          ],
+          [
+            -76.9618898,
+            -12.0897286
+          ],
+          [
+            -76.9619045,
+            -12.0896743
+          ],
+          [
+            -76.9619449,
+            -12.0896346
+          ],
+          [
+            -76.962,
+            -12.08962
+          ],
+          [
+            -76.9620551,
+            -12.0896346
+          ],
+          [
+            -76.9620955,
+            -12.0896743
+          ],
+          [
+            -76.9621102,
+            -12.0897286
+          ],
+          [
+            -76.9620955,
+            -12.0897829
+          ],
+          [
+            -76.9620551,
+            -12.0898226
+          ],
+          [
+            -76.962,
+            -12.0898372
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.08962
+          ],
+          [
+            -76.962,
+            -12.0893667
+          ],
+          [
+            -76.962,
+            -12.0890049
+          ],
+          [
+            -76.962,
+            -12.088643
+          ],
+          [
+            -76.962,
+            -12.0882812
+          ],
+          [
+            -76.962,
+            -12.0879645
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "entrada-principal-norte",
+        "nombre": "Entrada principal",
+        "categoria": "salidas",
+        "edificio": null,
+        "piso": 1,
+        "llegada": "Estás en la puerta principal del campus. La rotonda queda al frente."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0899819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "rotonda",
+        "nombre": "Rotonda",
+        "categoria": "areas-comunes",
+        "edificio": null,
+        "piso": 1,
+        "llegada": "Llegaste a la rotonda. La rodea un camino circular; la avenida central sigue al frente."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0898372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1001",
+        "tecnologia": "BLE",
+        "edificio": null,
+        "piso": 1,
+        "referencia": "Entrada principal",
+        "mensaje": "Estás en la entrada principal. Al frente está la rotonda.",
+        "activo": true,
+        "bateria": 95
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0899638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1002",
+        "tecnologia": "BLE",
+        "edificio": null,
+        "piso": 1,
+        "referencia": "Rotonda",
+        "mensaje": "Estás en la rotonda. Rodéala por la derecha para seguir a la avenida central.",
+        "activo": true,
+        "bateria": 88
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0898281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "A",
+        "nombre": "Pabellón A",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9625696,
+              -12.0894753
+            ],
+            [
+              -76.9622021,
+              -12.0894753
+            ],
+            [
+              -76.9622021,
+              -12.0892582
+            ],
+            [
+              -76.9625696,
+              -12.0892582
+            ],
+            [
+              -76.9625696,
+              -12.0894753
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0893667
+          ],
+          [
+            -76.9622021,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0893667
+          ],
+          [
+            -76.9625512,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-011",
+        "nombre": "Aula A-011",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-012",
+        "nombre": "Aula A-012",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-013",
+        "nombre": "Aula A-013",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0893667
+          ],
+          [
+            -76.9625512,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-021",
+        "nombre": "Aula A-021",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-022",
+        "nombre": "Aula A-022",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-023",
+        "nombre": "Aula A-023",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0893667
+          ],
+          [
+            -76.9625512,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-031",
+        "nombre": "Aula A-031",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-032",
+        "nombre": "Aula A-032",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-a-033",
+        "nombre": "Aula A-033",
+        "categoria": "aulas",
+        "edificio": "A",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.089412
+          ],
+          [
+            -76.9623491,
+            -12.089412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.089412
+          ],
+          [
+            -76.9623491,
+            -12.089412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622389,
+          -12.089412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-a",
+        "nombre": "Baños del Pabellón A",
+        "categoria": "banos",
+        "edificio": "A",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962441,
+          -12.089421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-magna-1",
+        "nombre": "Aula Magna 1",
+        "categoria": "aulas-magnas",
+        "edificio": "A",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9625328,
+          -12.089421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1010",
+        "tecnologia": "BLE",
+        "edificio": "A",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón A",
+        "mensaje": "Estás en la entrada del Pabellón A. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 60
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622021,
+          -12.0893667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "B",
+        "nombre": "Pabellón B",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9617979,
+              -12.0894753
+            ],
+            [
+              -76.9614304,
+              -12.0894753
+            ],
+            [
+              -76.9614304,
+              -12.0892582
+            ],
+            [
+              -76.9617979,
+              -12.0892582
+            ],
+            [
+              -76.9617979,
+              -12.0894753
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0893667
+          ],
+          [
+            -76.9617979,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0893667
+          ],
+          [
+            -76.9614488,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-011",
+        "nombre": "Aula B-011",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-012",
+        "nombre": "Aula B-012",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-013",
+        "nombre": "Aula B-013",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0893667
+          ],
+          [
+            -76.9614488,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-021",
+        "nombre": "Aula B-021",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-022",
+        "nombre": "Aula B-022",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-023",
+        "nombre": "Aula B-023",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0893667
+          ],
+          [
+            -76.9614488,
+            -12.0893667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-031",
+        "nombre": "Aula B-031",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-032",
+        "nombre": "Aula B-032",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-b-033",
+        "nombre": "Aula B-033",
+        "categoria": "aulas",
+        "edificio": "B",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0893125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.089412
+          ],
+          [
+            -76.9616509,
+            -12.089412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.089412
+          ],
+          [
+            -76.9616509,
+            -12.089412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617611,
+          -12.089412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-b",
+        "nombre": "Baños del Pabellón B",
+        "categoria": "banos",
+        "edificio": "B",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.961559,
+          -12.089421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1011",
+        "tecnologia": "BLE",
+        "edificio": "B",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón B",
+        "mensaje": "Estás en la entrada del Pabellón B. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 64
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617979,
+          -12.0893667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "C",
+        "nombre": "Pabellón C",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9625696,
+              -12.0891134
+            ],
+            [
+              -76.9622021,
+              -12.0891134
+            ],
+            [
+              -76.9622021,
+              -12.0888963
+            ],
+            [
+              -76.9625696,
+              -12.0888963
+            ],
+            [
+              -76.9625696,
+              -12.0891134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0890049
+          ],
+          [
+            -76.9622021,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0890049
+          ],
+          [
+            -76.9625512,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-011",
+        "nombre": "Aula C-011",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-012",
+        "nombre": "Aula C-012",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-013",
+        "nombre": "Aula C-013",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0890049
+          ],
+          [
+            -76.9625512,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-021",
+        "nombre": "Aula C-021",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-022",
+        "nombre": "Aula C-022",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-023",
+        "nombre": "Aula C-023",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0890049
+          ],
+          [
+            -76.9625512,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-031",
+        "nombre": "Aula C-031",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-032",
+        "nombre": "Aula C-032",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-c-033",
+        "nombre": "Aula C-033",
+        "categoria": "aulas",
+        "edificio": "C",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0890501
+          ],
+          [
+            -76.9623491,
+            -12.0890501
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0890501
+          ],
+          [
+            -76.9623491,
+            -12.0890501
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622389,
+          -12.0890501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-c",
+        "nombre": "Baños del Pabellón C",
+        "categoria": "banos",
+        "edificio": "C",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962441,
+          -12.0890592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "laboratorio-computo-1",
+        "nombre": "Laboratorio de cómputo 1",
+        "categoria": "laboratorios",
+        "edificio": "C",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9625328,
+          -12.0890592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1012",
+        "tecnologia": "BLE",
+        "edificio": "C",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón C",
+        "mensaje": "Estás en la entrada del Pabellón C. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 68
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622021,
+          -12.0890049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "D",
+        "nombre": "Pabellón D",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9617979,
+              -12.0891134
+            ],
+            [
+              -76.9614304,
+              -12.0891134
+            ],
+            [
+              -76.9614304,
+              -12.0888963
+            ],
+            [
+              -76.9617979,
+              -12.0888963
+            ],
+            [
+              -76.9617979,
+              -12.0891134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0890049
+          ],
+          [
+            -76.9617979,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0890049
+          ],
+          [
+            -76.9614488,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-011",
+        "nombre": "Aula D-011",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-012",
+        "nombre": "Aula D-012",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-013",
+        "nombre": "Aula D-013",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0890049
+          ],
+          [
+            -76.9614488,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-021",
+        "nombre": "Aula D-021",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-022",
+        "nombre": "Aula D-022",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-023",
+        "nombre": "Aula D-023",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0890049
+          ],
+          [
+            -76.9614488,
+            -12.0890049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-031",
+        "nombre": "Aula D-031",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-032",
+        "nombre": "Aula D-032",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-d-033",
+        "nombre": "Aula D-033",
+        "categoria": "aulas",
+        "edificio": "D",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0889506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0890501
+          ],
+          [
+            -76.9616509,
+            -12.0890501
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0890501
+          ],
+          [
+            -76.9616509,
+            -12.0890501
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "D"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617611,
+          -12.0890501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-d",
+        "nombre": "Baños del Pabellón D",
+        "categoria": "banos",
+        "edificio": "D",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.961559,
+          -12.0890592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "laboratorio-computo-2",
+        "nombre": "Laboratorio de cómputo 2",
+        "categoria": "laboratorios",
+        "edificio": "D",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9614672,
+          -12.0890592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1013",
+        "tecnologia": "BLE",
+        "edificio": "D",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón D",
+        "mensaje": "Estás en la entrada del Pabellón D. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 72
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617979,
+          -12.0890049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "E",
+        "nombre": "Pabellón E",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9625696,
+              -12.0887516
+            ],
+            [
+              -76.9622021,
+              -12.0887516
+            ],
+            [
+              -76.9622021,
+              -12.0885345
+            ],
+            [
+              -76.9625696,
+              -12.0885345
+            ],
+            [
+              -76.9625696,
+              -12.0887516
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.088643
+          ],
+          [
+            -76.9622021,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.088643
+          ],
+          [
+            -76.9625512,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-011",
+        "nombre": "Aula E-011",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-012",
+        "nombre": "Aula E-012",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-013",
+        "nombre": "Aula E-013",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.088643
+          ],
+          [
+            -76.9625512,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-021",
+        "nombre": "Aula E-021",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-022",
+        "nombre": "Aula E-022",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-023",
+        "nombre": "Aula E-023",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.088643
+          ],
+          [
+            -76.9625512,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-031",
+        "nombre": "Aula E-031",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-032",
+        "nombre": "Aula E-032",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-e-033",
+        "nombre": "Aula E-033",
+        "categoria": "aulas",
+        "edificio": "E",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0886883
+          ],
+          [
+            -76.9623491,
+            -12.0886883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0886883
+          ],
+          [
+            -76.9623491,
+            -12.0886883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622389,
+          -12.0886883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-e",
+        "nombre": "Baños del Pabellón E",
+        "categoria": "banos",
+        "edificio": "E",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962441,
+          -12.0886973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "laboratorio-fisica",
+        "nombre": "Laboratorio de física",
+        "categoria": "laboratorios",
+        "edificio": "E",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9625328,
+          -12.0886973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1014",
+        "tecnologia": "BLE",
+        "edificio": "E",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón E",
+        "mensaje": "Estás en la entrada del Pabellón E. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 76
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622021,
+          -12.088643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "F",
+        "nombre": "Pabellón F",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9617979,
+              -12.0887516
+            ],
+            [
+              -76.9614304,
+              -12.0887516
+            ],
+            [
+              -76.9614304,
+              -12.0885345
+            ],
+            [
+              -76.9617979,
+              -12.0885345
+            ],
+            [
+              -76.9617979,
+              -12.0887516
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.088643
+          ],
+          [
+            -76.9617979,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.088643
+          ],
+          [
+            -76.9614488,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-011",
+        "nombre": "Aula F-011",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-012",
+        "nombre": "Aula F-012",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-013",
+        "nombre": "Aula F-013",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.088643
+          ],
+          [
+            -76.9614488,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-021",
+        "nombre": "Aula F-021",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-022",
+        "nombre": "Aula F-022",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-023",
+        "nombre": "Aula F-023",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.088643
+          ],
+          [
+            -76.9614488,
+            -12.088643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-031",
+        "nombre": "Aula F-031",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-032",
+        "nombre": "Aula F-032",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-f-033",
+        "nombre": "Aula F-033",
+        "categoria": "aulas",
+        "edificio": "F",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0885887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0886883
+          ],
+          [
+            -76.9616509,
+            -12.0886883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0886883
+          ],
+          [
+            -76.9616509,
+            -12.0886883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "F"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617611,
+          -12.0886883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-f",
+        "nombre": "Baños del Pabellón F",
+        "categoria": "banos",
+        "edificio": "F",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.961559,
+          -12.0886973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "laboratorio-quimica",
+        "nombre": "Laboratorio de química",
+        "categoria": "laboratorios",
+        "edificio": "F",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9614672,
+          -12.0886973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1015",
+        "tecnologia": "BLE",
+        "edificio": "F",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón F",
+        "mensaje": "Estás en la entrada del Pabellón F. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 80
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617979,
+          -12.088643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "G",
+        "nombre": "Pabellón G",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9625696,
+              -12.0883897
+            ],
+            [
+              -76.9622021,
+              -12.0883897
+            ],
+            [
+              -76.9622021,
+              -12.0881726
+            ],
+            [
+              -76.9625696,
+              -12.0881726
+            ],
+            [
+              -76.9625696,
+              -12.0883897
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0882812
+          ],
+          [
+            -76.9622021,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0882812
+          ],
+          [
+            -76.9625512,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-011",
+        "nombre": "Aula G-011",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-012",
+        "nombre": "Aula G-012",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-013",
+        "nombre": "Aula G-013",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0882812
+          ],
+          [
+            -76.9625512,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-021",
+        "nombre": "Aula G-021",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-022",
+        "nombre": "Aula G-022",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-023",
+        "nombre": "Aula G-023",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622021,
+            -12.0882812
+          ],
+          [
+            -76.9625512,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-031",
+        "nombre": "Aula G-031",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622756,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-032",
+        "nombre": "Aula G-032",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623858,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-g-033",
+        "nombre": "Aula G-033",
+        "categoria": "aulas",
+        "edificio": "G",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624961,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "G"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0883264
+          ],
+          [
+            -76.9623491,
+            -12.0883264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "G"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9623124,
+            -12.0883264
+          ],
+          [
+            -76.9623491,
+            -12.0883264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "G"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622389,
+          -12.0883264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-g",
+        "nombre": "Baños del Pabellón G",
+        "categoria": "banos",
+        "edificio": "G",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962441,
+          -12.0883354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "laboratorio-redes",
+        "nombre": "Laboratorio de redes",
+        "categoria": "laboratorios",
+        "edificio": "G",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9625328,
+          -12.0883354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1016",
+        "tecnologia": "BLE",
+        "edificio": "G",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón G",
+        "mensaje": "Estás en la entrada del Pabellón G. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 84
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622021,
+          -12.0882812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "H",
+        "nombre": "Pabellón H",
+        "pisos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9617979,
+              -12.0883897
+            ],
+            [
+              -76.9614304,
+              -12.0883897
+            ],
+            [
+              -76.9614304,
+              -12.0881726
+            ],
+            [
+              -76.9617979,
+              -12.0881726
+            ],
+            [
+              -76.9617979,
+              -12.0883897
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0882812
+          ],
+          [
+            -76.9617979,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0882812
+          ],
+          [
+            -76.9614488,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-011",
+        "nombre": "Aula H-011",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-012",
+        "nombre": "Aula H-012",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-013",
+        "nombre": "Aula H-013",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0882812
+          ],
+          [
+            -76.9614488,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-021",
+        "nombre": "Aula H-021",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-022",
+        "nombre": "Aula H-022",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-023",
+        "nombre": "Aula H-023",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9617979,
+            -12.0882812
+          ],
+          [
+            -76.9614488,
+            -12.0882812
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-031",
+        "nombre": "Aula H-031",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617244,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-032",
+        "nombre": "Aula H-032",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9616142,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-h-033",
+        "nombre": "Aula H-033",
+        "categoria": "aulas",
+        "edificio": "H",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615039,
+          -12.0882269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "H"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0883264
+          ],
+          [
+            -76.9616509,
+            -12.0883264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "H"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9616876,
+            -12.0883264
+          ],
+          [
+            -76.9616509,
+            -12.0883264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3
+        ],
+        "edificio": "H"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617611,
+          -12.0883264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-h",
+        "nombre": "Baños del Pabellón H",
+        "categoria": "banos",
+        "edificio": "H",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.961559,
+          -12.0883354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "aula-magna-2",
+        "nombre": "Aula Magna 2",
+        "categoria": "aulas-magnas",
+        "edificio": "H",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9614672,
+          -12.0883354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1017",
+        "tecnologia": "BLE",
+        "edificio": "H",
+        "piso": 1,
+        "referencia": "Entrada del Pabellón H",
+        "mensaje": "Estás en la entrada del Pabellón H. El pasillo sigue al frente; el ascensor está a la derecha.",
+        "activo": true,
+        "bateria": 88
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617979,
+          -12.0882812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "I",
+        "nombre": "Pabellón I · Biblioteca",
+        "pisos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9622756,
+              -12.0879645
+            ],
+            [
+              -76.9617244,
+              -12.0879645
+            ],
+            [
+              -76.9617244,
+              -12.0876479
+            ],
+            [
+              -76.9622756,
+              -12.0876479
+            ],
+            [
+              -76.9622756,
+              -12.0879645
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0879645
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9622389,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.9617611,
+            -12.0878741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0878741
+          ],
+          [
+            -76.962,
+            -12.0877203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 1,
+        "hasta_piso": 2,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 2,
+        "hasta_piso": 3,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 3,
+        "hasta_piso": 4,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 4,
+        "hasta_piso": 5,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 5,
+        "hasta_piso": 6,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escalera",
+        "desde_piso": 6,
+        "hasta_piso": 7,
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621378,
+            -12.0878288
+          ],
+          [
+            -76.9621011,
+            -12.0878288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "ascensor",
+        "pisos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "edificio": "I"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9619265,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "biblioteca-prestamo-pc",
+        "nombre": "Préstamo de computadoras",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 1,
+        "llegada": "Llegaste al préstamo de computadoras. El mostrador está a tu izquierda; pide una PC con tu carné."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9621654,
+          -12.0879103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "biblioteca-atencion",
+        "nombre": "Atención de la biblioteca",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 1,
+        "llegada": "Llegaste al mostrador de atención de la biblioteca."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0879103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "banos-i",
+        "nombre": "Baños de la biblioteca",
+        "categoria": "banos",
+        "edificio": "I",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0877384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "sala-lectura-2",
+        "nombre": "Sala de lectura de Ingeniería y tecnología",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 2,
+        "llegada": "Llegaste a la sala de lectura del piso 2: libros de ingeniería y tecnología. Guarda silencio."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "sala-lectura-3",
+        "nombre": "Sala de lectura de Ciencias de la salud",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 3,
+        "llegada": "Llegaste a la sala de lectura del piso 3: libros de ciencias de la salud. Guarda silencio."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "sala-lectura-4",
+        "nombre": "Sala de lectura de Negocios, economía y derecho",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 4,
+        "llegada": "Llegaste a la sala de lectura del piso 4: libros de negocios, economía y derecho. Guarda silencio."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "sala-lectura-5",
+        "nombre": "Sala de lectura de Humanidades, arte y comunicaciones",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 5,
+        "llegada": "Llegaste a la sala de lectura del piso 5: libros de humanidades, arte y comunicaciones. Guarda silencio."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "cubiculos-6",
+        "nombre": "Cubículos de estudio del piso 6",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 6,
+        "llegada": "Llegaste a los cubículos del piso 6. Resérvalos en el mostrador de atención del piso 1."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "cubiculos-7",
+        "nombre": "Cubículos de estudio del piso 7",
+        "categoria": "biblioteca",
+        "edificio": "I",
+        "piso": 7,
+        "llegada": "Llegaste a los cubículos del piso 7. Resérvalos en el mostrador de atención del piso 1."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9618346,
+          -12.0878288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "NFC-1020",
+        "tecnologia": "NFC",
+        "edificio": "I",
+        "piso": 1,
+        "referencia": "Entrada de la biblioteca",
+        "mensaje": "Estás en la entrada de la biblioteca. El ascensor está al fondo, a la derecha.",
+        "activo": true,
+        "bateria": 72
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.962,
+          -12.0879555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "COM1",
+        "nombre": "Comedor central",
+        "pisos": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9617703,
+              -12.0898191
+            ],
+            [
+              -76.9614947,
+              -12.0898191
+            ],
+            [
+              -76.9614947,
+              -12.08962
+            ],
+            [
+              -76.9617703,
+              -12.08962
+            ],
+            [
+              -76.9617703,
+              -12.0898191
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9618898,
+            -12.0897286
+          ],
+          [
+            -76.9617703,
+            -12.0897286
+          ],
+          [
+            -76.9615866,
+            -12.0897286
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "comedor-central",
+        "nombre": "Comedor central",
+        "categoria": "comedores",
+        "edificio": "COM1",
+        "piso": 1,
+        "llegada": "Llegaste al comedor central. La fila para pedir está a tu derecha."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9615866,
+          -12.0896924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "BLE-1021",
+        "tecnologia": "BLE",
+        "edificio": "COM1",
+        "piso": 1,
+        "referencia": "Comedor central",
+        "mensaje": "Estás en la puerta del comedor central.",
+        "activo": true,
+        "bateria": 47
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9617703,
+          -12.0897286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "COM2",
+        "nombre": "Comedor norte",
+        "pisos": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9625696,
+              -12.088064
+            ],
+            [
+              -76.9623491,
+              -12.088064
+            ],
+            [
+              -76.9623491,
+              -12.0878288
+            ],
+            [
+              -76.9625696,
+              -12.0878288
+            ],
+            [
+              -76.9625696,
+              -12.088064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.962,
+            -12.0881274
+          ],
+          [
+            -76.9624593,
+            -12.0881274
+          ],
+          [
+            -76.9624593,
+            -12.0879374
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "comedor-norte",
+        "nombre": "Comedor norte",
+        "categoria": "comedores",
+        "edificio": "COM2",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9624593,
+          -12.0879193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "edificio",
+        "id": "SB",
+        "nombre": "Starbucks",
+        "pisos": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -76.9624134,
+              -12.089801
+            ],
+            [
+              -76.9622297,
+              -12.089801
+            ],
+            [
+              -76.9622297,
+              -12.0896562
+            ],
+            [
+              -76.9624134,
+              -12.0896562
+            ],
+            [
+              -76.9624134,
+              -12.089801
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "pasillo",
+        "piso": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -76.9621102,
+            -12.0897286
+          ],
+          [
+            -76.9622297,
+            -12.0897286
+          ],
+          [
+            -76.9623215,
+            -12.0897286
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "destino",
+        "id": "starbucks",
+        "nombre": "Starbucks",
+        "categoria": "cafeterias",
+        "edificio": "SB",
+        "piso": 1,
+        "llegada": "Llegaste a Starbucks. La caja está al frente."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9623215,
+          -12.0897105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto",
+        "id": "NFC-1022",
+        "tecnologia": "NFC",
+        "edificio": "SB",
+        "piso": 1,
+        "referencia": "Starbucks",
+        "mensaje": "Estás en la puerta de Starbucks.",
+        "activo": true,
+        "bateria": 81
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9622297,
+          -12.0897286
+        ]
+      }
+    }
+  ]
+}

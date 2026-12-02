@@ -5,7 +5,7 @@
 import { anunciar } from '../../../compartido/servicios/anuncios.js';
 import { usuarioActual } from '../../../compartido/servicios/cuenta.js';
 import { decir, callar, pausarVoz, reanudarVoz } from '../../servicios/voz.js';
-import { PATRONES, vibrar, motivoSinVibracion } from '../../servicios/vibracion.js';
+import { PATRONES, avisar, motivoSinVibracion, avisoElegido } from '../../servicios/vibracion.js';
 
 /* ===== Tutorial ===== */
 
@@ -35,10 +35,11 @@ function leerPaso() {
 function probarPatron(nombre) {
   const patron = PATRONES[nombre];
   if (!patron) return;
-  vibrar(nombre, { forzar: true });
-  const texto = `${patron.nombre}: ${patron.detalle}.`;
+  const { sono } = avisar(nombre, { forzar: true });
+  const texto = `${patron.nombre}: ${patron.detalle}${sono ? ' (alarma sonora)' : ''}.`;
   decir(texto, { forzar: true });
-  const motivo = motivoSinVibracion();
+  // Si el dispositivo no vibra pero suena la alarma, no hace falta avisar nada más
+  const motivo = avisoElegido() === 'vibracion' ? motivoSinVibracion() : null;
   const aviso = document.querySelector('#vista-tutorial [data-mensaje="sin-vibracion"]');
   if (aviso) {
     aviso.hidden = !motivo;

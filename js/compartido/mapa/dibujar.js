@@ -1,4 +1,4 @@
-// Dibuja el mapa del campus en SVG: edificios, pasillos del piso elegido, destinos, puntos de referencia
+// Dibuja el mapa del campus en SVG: zonas al aire libre (rotonda), edificios, pasillos del piso elegido, destinos, puntos de referencia
 // y, si se indica, la ruta. El mapa es un complemento visual: toda su información también está en texto,
 // por eso el SVG se oculta a los lectores de pantalla.
 //
@@ -197,6 +197,12 @@ function pintar(contenedor, estado) {
     t.textContent = contenido;
   };
 
+  // Zonas al aire libre (rotonda, plazas): debajo de todo
+  for (const f of elementos(mapa, 'zona')) {
+    const anillo = f.geometry.coordinates[0].map((c) => p(xy(c)));
+    crear('polygon', { points: anillo.map((q) => q.join(',')).join(' '), class: 'mapa-zona' }, svg);
+  }
+
   for (const f of elementos(mapa, 'edificio')) {
     const anillo = f.geometry.coordinates[0].map((c) => p(xy(c)));
     const clase = f.properties.id === destacar ? 'mapa-edificio mapa-destacado' : 'mapa-edificio';
@@ -230,6 +236,13 @@ function pintar(contenedor, estado) {
     const anillo = f.geometry.coordinates[0].slice(0, -1).map((c) => p(xy(c)));
     const cx = anillo.reduce((s, q) => s + q[0], 0) / anillo.length;
     const cy = Math.min(...anillo.map((q) => q[1])) + PX.etiqueta * 1.4 * u;
+    texto(f.properties.nombre, [cx, cy], 'mapa-etiqueta', PX.etiqueta);
+  }
+
+  for (const f of elementos(mapa, 'zona')) {
+    const anillo = f.geometry.coordinates[0].slice(0, -1).map((c) => p(xy(c)));
+    const cx = anillo.reduce((s, q) => s + q[0], 0) / anillo.length;
+    const cy = anillo.reduce((s, q) => s + q[1], 0) / anillo.length + PX.etiqueta * 0.35 * u;
     texto(f.properties.nombre, [cx, cy], 'mapa-etiqueta', PX.etiqueta);
   }
 

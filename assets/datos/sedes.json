@@ -1,0 +1,19 @@
+{
+  "_nota": "Campus que puede elegir el estudiante. El primero es el que edita el panel del coordinador.",
+  "sedes": [
+    {
+      "id": "central",
+      "nombre": "Campus Central",
+      "detalle": "Edificios A, B y C",
+      "mapa": "campus.geojson",
+      "datos": "campus.json"
+    },
+    {
+      "id": "norte",
+      "nombre": "Campus Norte",
+      "detalle": "Pabellones A al H, biblioteca de 7 pisos (Pabellón I) y rotonda",
+      "mapa": "campus-norte.geojson",
+      "datos": "campus-norte.json"
+    }
+  ]
+}

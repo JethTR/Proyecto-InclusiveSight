@@ -18,7 +18,7 @@ Sigue la estructura que pide el handbook:
 ├── assets/
 │   ├── images/           ← logo-inclusivesight.svg
 │   ├── icons/            ← favicon.svg (ícono del sitio en SVG)
-│   └── datos/            ← campus.geojson (mapa del campus) y campus.json (categorías y avisos)
+│   └── datos/            ← sedes.json (lista de campus) y, por campus, el mapa (.geojson) y sus categorías y avisos (.json)
 ├── css/
 │   ├── styles.css        ← estilos principales: variables (colores, tipografía, espacios), base y componentes
 │   ├── landing.css       ← portada
@@ -28,7 +28,7 @@ Sigue la estructura que pide el handbook:
 │   ├── main.js           ← JavaScript principal de la portada
 │   ├── compartido/       ← lo que usan la app y el panel
 │   │   ├── componentes/  ← diálogos, campos, interruptores, plantillas, cuenta regresiva
-│   │   ├── servicios/    ← cuenta simulada, datos del campus, almacenamiento, anuncios para lector de pantalla
+│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, almacenamiento, anuncios para lector de pantalla
 │   │   ├── mapa/         ← GeoJSON: validación, grafo de caminos, algoritmo A* y dibujo en SVG
 │   │   └── nucleo/       ← router.js
 │   ├── estudiante/       ← app.js (arranque) + servicios/ + funciones/<función>/

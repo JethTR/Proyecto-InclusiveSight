@@ -1,8 +1,10 @@
 // Datos del campus para la app del estudiante, armados a partir del mapa GeoJSON (js/compartido/servicios/campus.js).
 // La distancia, el tiempo, el acceso y las escaleras de cada destino se calculan con A* desde la ubicación actual.
 // Se arman una sola vez por página y se comparten entre todas las funciones.
+// Son los del campus que eligió el estudiante (js/compartido/servicios/sedes.js); al cambiar de campus se recarga la app.
 
 import { cargarCampus } from './campus.js';
+import { sedeElegida } from './sedes.js';
 import { elementos, buscarElemento } from '../mapa/geojson.js';
 import { construirGrafo, nodoDe } from '../mapa/grafo.js';
 import { buscarRuta } from '../mapa/a-estrella.js';
@@ -12,7 +14,7 @@ const METROS_POR_MINUTO = 60; // paso tranquilo, ~1 m/s
 let carga = null;
 
 export function cargarDatos() {
-  carga ??= cargarCampus().then(armarDatos);
+  carga ??= sedeElegida().then(async (sede) => ({ ...armarDatos(await cargarCampus(sede)), sede }));
   return carga;
 }
 

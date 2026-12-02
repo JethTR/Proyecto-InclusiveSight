@@ -2,13 +2,14 @@
 // (categorías, avisos y la ubicación simulada). Lo usan las dos aplicaciones:
 // - El administrador guarda aquí sus cambios (en este navegador) y puede exportar el mapa.
 // - El estudiante lee de aquí; si el administrador no guardó nada, se usan los archivos de assets/datos/.
+// Hay varios campus (js/compartido/servicios/sedes.js). El panel edita el campus principal; el estudiante ve
+// el que eligió. Los cambios del panel solo se aplican al campus principal.
 // Cuando haya backend, basta con cambiar estas funciones.
 
 import { leer, guardar, borrar } from './almacenamiento.js';
+import { cargarSedes, urlDatos } from './sedes.js';
 
 const CLAVE = 'campus';
-const URL_MAPA = new URL('../../../assets/datos/campus.geojson', import.meta.url);
-const URL_DATOS = new URL('../../../assets/datos/campus.json', import.meta.url);
 const MAX_ACTIVIDAD = 20;
 
 async function leerArchivo(url, porDefecto) {
@@ -20,13 +21,20 @@ async function leerArchivo(url, porDefecto) {
   }
 }
 
-/** { mapa, categorias, avisos, ubicacionSimulada, actividad } */
-export async function cargarCampus() {
-  const guardado = leer(CLAVE);
-  if (guardado) return guardado;
+/**
+ * { mapa, categorias, avisos, ubicacionSimulada, actividad } de una sede (por defecto, la principal).
+ * Lo que guardó el administrador en este navegador solo reemplaza al campus principal.
+ */
+export async function cargarCampus(sede) {
+  const sedes = await cargarSedes();
+  const elegida = sede ?? sedes[0];
+  if (elegida.id === sedes[0].id) {
+    const guardado = leer(CLAVE);
+    if (guardado) return guardado;
+  }
   const [mapa, datos] = await Promise.all([
-    leerArchivo(URL_MAPA, { type: 'FeatureCollection', features: [] }),
-    leerArchivo(URL_DATOS, {}),
+    leerArchivo(urlDatos(elegida.mapa), { type: 'FeatureCollection', features: [] }),
+    leerArchivo(urlDatos(elegida.datos), {}),
   ]);
   return { categorias: [], avisos: [], ubicacionSimulada: null, actividad: [], ...datos, mapa };
 }

@@ -1,0 +1,54 @@
+{
+  "_nota": "Datos de ejemplo SOLO para desarrollo del Campus Norte. El mapa está en campus-norte.geojson.",
+  "categorias": [
+    {
+      "id": "aulas",
+      "nombre": "Aulas",
+      "icono": "meeting_room"
+    },
+    {
+      "id": "aulas-magnas",
+      "nombre": "Aulas magnas",
+      "icono": "co_present"
+    },
+    {
+      "id": "laboratorios",
+      "nombre": "Laboratorios",
+      "icono": "science"
+    },
+    {
+      "id": "biblioteca",
+      "nombre": "Biblioteca",
+      "icono": "local_library"
+    },
+    {
+      "id": "comedores",
+      "nombre": "Comedores",
+      "icono": "restaurant"
+    },
+    {
+      "id": "cafeterias",
+      "nombre": "Cafeterías",
+      "icono": "local_cafe"
+    },
+    {
+      "id": "banos",
+      "nombre": "Baños",
+      "icono": "wc"
+    },
+    {
+      "id": "areas-comunes",
+      "nombre": "Áreas comunes",
+      "icono": "park"
+    },
+    {
+      "id": "salidas",
+      "nombre": "Salidas",
+      "icono": "door_open"
+    }
+  ],
+  "avisos": [],
+  "ubicacionSimulada": {
+    "punto": "BLE-1001"
+  }
+}

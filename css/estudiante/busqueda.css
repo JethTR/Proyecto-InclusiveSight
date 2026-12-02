@@ -262,3 +262,16 @@
 .datos .dato .icono {
   font-size: 22px;
 }
+
+/* Campus elegido, encima del buscador */
+.sede-actual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin: 0 0 var(--espacio-3);
+}
+
+.sede-actual .enlace-secundario {
+  margin-left: auto;
+}

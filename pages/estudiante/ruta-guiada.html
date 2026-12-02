@@ -22,7 +22,7 @@
         <section class="alerta alerta-info" aria-labelledby="titulo-celular">
           <span class="icono material-symbols-rounded" aria-hidden="true">smartphone</span>
           <h2 class="alerta-titulo" id="titulo-celular">La vibración solo funciona en el celular</h2>
-          <p>Puedes iniciar la guía aquí, con voz, o enviar la ruta a tu celular y abrirla cuando estés en el campus.</p>
+          <p>Puedes iniciar la guía aquí: los giros se avisan con voz y alarma sonora. También puedes enviar la ruta a tu celular y abrirla cuando estés en el campus.</p>
         </section>
         <a class="boton boton-principal" href="#guia" data-accion="iniciar-ruta"><span class="icono material-symbols-rounded" aria-hidden="true">navigation</span> Iniciar ruta</a>
         <button class="boton boton-secundario" type="button" data-accion="enviar-al-celular"><span class="icono material-symbols-rounded" aria-hidden="true">send_to_mobile</span> Enviar al celular</button>
@@ -66,7 +66,7 @@
       <p class="instruccion-voz" data-dato="instruccion-voz" hidden></p>
       <ul class="canales">
         <li class="canal" data-canal="voz"><span class="icono material-symbols-rounded" aria-hidden="true">volume_up</span> Voz activa</li>
-        <li class="canal" data-canal="vibracion"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> Vibración<span data-dato="instruccion-vibracion"></span></li>
+        <li class="canal" data-canal="vibracion"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> <span><span data-dato="instruccion-canal">Vibración</span><span data-dato="instruccion-vibracion"></span></span></li>
       </ul>
     </section>
     <!-- Zona de riesgo próxima: solo si hay una -->
@@ -106,7 +106,7 @@
       <span class="icono material-symbols-rounded" aria-hidden="true" data-dato="riesgo-icono"></span>
       <p class="alerta-titulo" id="titulo-riesgo" data-dato="riesgo-titulo"></p>
       <p id="texto-riesgo" data-dato="riesgo-texto"></p>
-      <p class="canal"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> Voz de alerta + vibración continua</p>
+      <p class="canal"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> Voz de alerta + vibración o sirena continua</p>
     </section>
     <div class="acciones">
       <button class="boton boton-principal" type="button" data-accion="continuar-ruta"><span class="icono material-symbols-rounded" aria-hidden="true">check</span> Entendido, continuar</button>
@@ -169,7 +169,7 @@
       <span class="icono material-symbols-rounded" aria-hidden="true">where_to_vote</span>
       <h2 id="titulo-llegada" aria-live="assertive">Llegaste a <span data-dato="destino-nombre"></span></h2>
       <p data-dato="llegada-indicacion"></p>
-      <p class="canal"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> Voz + tres pulsos de vibración</p>
+      <p class="canal"><span class="icono material-symbols-rounded" aria-hidden="true">vibration</span> Voz + tres pulsos de vibración o alarma</p>
     </section>
     <div class="acciones">
       <a class="boton boton-principal" href="#buscar" data-accion="terminar-ruta"><span class="icono material-symbols-rounded" aria-hidden="true">check</span> Terminar</a>

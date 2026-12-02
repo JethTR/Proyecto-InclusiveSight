@@ -3,15 +3,17 @@
 // (cada aplicación dice dónde están con rutaEstilo y rutaModulo: css/<app>/<función>.css y
 // js/<app>/funciones/<función>/<función>.js), muestra la vista con hidden, mueve el foco a su título,
 // actualiza document.title y anuncia el cambio.
-// Una vista con requiereCuenta lleva a quien no tiene sesión a la página de acceso (y no se descarga su fragmento).
+// Una vista con requiereCuenta, para quien no tiene sesión, muestra en su lugar la vista vistaSinCuenta (un aviso con
+// «Crear cuenta» e «Iniciar sesión») sin descargar su fragmento. Si la aplicación no tiene esa vista, lleva a la página de acceso.
 //
-// Cada aplicación lo arranca con iniciarRouter({ vistas, vistaInicial, esRegistrado, acceso, nombreApp, rutaEstilo, rutaModulo }).
+// Cada aplicación lo arranca con iniciarRouter({ vistas, vistaInicial, esRegistrado, acceso, vistaSinCuenta, nombreApp, rutaEstilo, rutaModulo }).
 
 import { anunciar } from '../servicios/anuncios.js';
 
 let VISTAS = {};
 let VISTA_INICIAL = '';
 let ACCESO = '';
+let VISTA_SIN_CUENTA = null;
 let NOMBRE_APP = 'InclusiveSight';
 let RUTA_ESTILO = (funcion) => funcion;
 let RUTA_MODULO = (funcion) => funcion;
@@ -114,11 +116,19 @@ async function mostrar() {
     vista = VISTA_INICIAL;
     parte = '';
   }
-  const config = VISTAS[vista];
+  let config = VISTAS[vista];
+  // Vista que se marca en el menú: la que se pidió, aunque se muestre el aviso de cuenta
+  const pedida = vista;
 
   if (config.requiereCuenta && !registrado) {
-    location.replace(ACCESO);
-    return;
+    if (!VISTA_SIN_CUENTA) {
+      location.replace(ACCESO);
+      return;
+    }
+    // El hash no cambia: así, al iniciar sesión, se vuelve a la sección que se quería abrir
+    parte = vista;
+    vista = VISTA_SIN_CUENTA;
+    config = VISTAS[vista];
   }
 
   if (config.fragmento) {
@@ -137,7 +147,7 @@ async function mostrar() {
   const seccion = document.querySelector(`.vista[data-vista="${vista}"]`);
   for (const s of document.querySelectorAll('.vista')) s.hidden = s !== seccion;
   const { activa, destino } = mostrarParte(seccion, parte);
-  marcarMenu(vista);
+  marcarMenu(pedida);
 
   // La función llena la vista antes de mover el foco (así el título ya tiene su texto)
   await modulo?.mostrar?.({ vista, parte, seccion });
@@ -157,12 +167,13 @@ async function mostrar() {
   primeraVez = false;
 }
 
-export function iniciarRouter({ vistas, vistaInicial, esRegistrado, acceso, nombreApp = 'InclusiveSight', rutaEstilo, rutaModulo }) {
+export function iniciarRouter({ vistas, vistaInicial, esRegistrado, acceso, vistaSinCuenta = null, nombreApp = 'InclusiveSight', rutaEstilo, rutaModulo }) {
   VISTAS = vistas;
   RUTA_ESTILO = rutaEstilo;
   RUTA_MODULO = rutaModulo;
   VISTA_INICIAL = vistaInicial;
   ACCESO = acceso;
+  VISTA_SIN_CUENTA = vistaSinCuenta;
   NOMBRE_APP = nombreApp;
   registrado = esRegistrado;
   window.addEventListener('hashchange', mostrar);

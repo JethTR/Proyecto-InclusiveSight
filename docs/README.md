@@ -33,7 +33,7 @@ Sigue la estructura que pide el handbook (página 10): solo las carpetas princip
 ├── assets/
 │   ├── images/           ← logo-inclusivesight.svg
 │   ├── icons/            ← favicon.svg (ícono del sitio en SVG)
-│   └── datos/            ← campus.geojson (mapa del campus) y campus.json (categorías y avisos)
+│   └── datos/            ← sedes.json (lista de campus) y, por campus, el mapa (.geojson) y sus categorías y avisos (.json)
 ├── css/
 │   ├── styles.css        ← estilos principales: variables (colores, tipografía, espacios), base y componentes
 │   ├── landing.css       ← portada
@@ -43,7 +43,7 @@ Sigue la estructura que pide el handbook (página 10): solo las carpetas princip
 │   ├── main.js           ← JavaScript principal de la portada
 │   ├── compartido/       ← lo que usan la app y el panel
 │   │   ├── componentes/  ← diálogos, campos, interruptores, plantillas, cuenta regresiva
-│   │   ├── servicios/    ← cuenta simulada, datos del campus, almacenamiento, anuncios para lector de pantalla
+│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, almacenamiento, anuncios para lector de pantalla
 │   │   ├── mapa/         ← GeoJSON: validación, grafo de caminos, algoritmo A* y dibujo en SVG
 │   │   └── nucleo/       ← router.js
 │   ├── estudiante/       ← app.js (arranque) + servicios/ + funciones/<función>/
@@ -83,7 +83,7 @@ No se usan `assets/fonts/` ni `assets/videos/`: las fuentes (Atkinson Hyperlegib
 | HU-0007 | Recordatorio de ruta programada | App (con cuenta) → Avisos → Programar recordatorio |
 | HU-0014 | Tutorial inicial por voz | App → Ajustes → Ayuda y tutorial |
 | HU-0015 | Práctica de patrones de vibración | Tutorial → práctica de vibración (en Android) |
-| HU-0017 | Ajuste de intensidad de vibración | Ajustes → Intensidad de vibración → Probar vibración |
+| HU-0017 | Ajuste de intensidad de vibración | Ajustes → Vibración y alarma → Probar aviso |
 | HU-0018 | Nivel de detalle de las instrucciones | Ajustes → Instrucciones |
 | HU-0019 | Velocidad de las instrucciones | Ajustes → Instrucciones → Escuchar ejemplo |
 | HU-0020 | Modo de guía | Ajustes → Modo de guía |
@@ -149,7 +149,7 @@ Por eso el backend opcional (API en Node.js sin frameworks, base de datos SQLite
 
 ## Limitaciones del navegador
 
-- **Vibración:** solo en Android con Chrome. El iPhone y las computadoras no vibran desde una página web; la app lo explica en pantalla.
+- **Vibración:** solo en Android con Chrome. El iPhone y las computadoras no vibran desde una página web; en ellos la app avisa con una **alarma sonora** configurable (Ajustes → Vibración y alarma: tono, duración y volumen).
 - **Búsqueda por voz:** Chrome y Edge. Si no está disponible, se ofrece escribir.
 - **Ubicación en el campus:** simulada. Una página web no puede escuchar balizas BLE. En una versión real, el estudiante indicaría su ubicación leyendo un código QR o una etiqueta NFC (esta última solo en Android).
 
@@ -160,6 +160,9 @@ Por eso el backend opcional (API en Node.js sin frameworks, base de datos SQLite
 - Cerca de mí sin ubicación: se informa el problema y se sugiere acercarse a un ingreso o pasillo principal (HU-0024).
 - "Ayuda" en el inicio (M1) abre una página propia, `pages/estudiante/ayuda.html`, y no la aplicación.
 - La ruta guiada se puede iniciar también en escritorio, tomando como modelo la versión móvil.
+- Varios campus: el estudiante elige entre Campus Central y Campus Norte («Cambiar campus» en el inicio o Ajustes → Campus). El Campus Norte tiene una rotonda frente a la entrada, los pabellones A al H (9 aulas cada uno, con códigos como B-012: piso 1, aula 2), aulas magnas, laboratorios, comedores, Starbucks y la biblioteca de 7 pisos en el Pabellón I. El panel edita solo el campus principal. Detalle en [`estudiante.md`](estudiante.md#varios-campus).
+- Alarma sonora en lugar de la vibración: por defecto se usa donde el dispositivo no puede vibrar (iPhone, computadoras), y se puede elegir vibración, alarma o ambas.
+- El invitado también ve Mis rutas, Avisos y Cuenta. Al abrirlas aparece un aviso que explica para qué sirve la cuenta, con «Crear cuenta» e «Iniciar sesión»; al terminar, vuelve a esa sección.
 
 ## Pendientes antes de la entrega
 

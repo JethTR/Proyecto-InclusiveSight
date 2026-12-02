@@ -19,6 +19,15 @@ const MENSAJES = {
 
 const $ = (id) => document.getElementById(id);
 
+/**
+ * Adónde ir después de entrar: si el invitado venía de una sección que necesita cuenta (?volver=mis-rutas),
+ * vuelve a ella; si no, al inicio de la app. Solo se aceptan esas secciones.
+ */
+function destinoTrasAcceso() {
+  const volver = new URLSearchParams(location.search).get('volver');
+  return ['mis-rutas', 'avisos', 'cuenta'].includes(volver) ? `app.html#${volver}` : 'app.html';
+}
+
 /* ===== Secciones por hash ===== */
 
 function mostrarSeccion(primeraVez = false) {
@@ -90,7 +99,7 @@ async function enviarIngreso(evento) {
 
   const resultado = await cuenta.iniciarSesion(correo.value, clave.value);
   if (resultado.ok) {
-    location.href = 'app.html';
+    location.href = destinoTrasAcceso();
     return;
   }
   clave.value = '';
@@ -126,7 +135,7 @@ async function enviarRegistro(evento) {
     correo.focus();
     return;
   }
-  location.href = 'app.html';
+  location.href = destinoTrasAcceso();
 }
 
 /* ===== 1.3 · Recuperar contraseña ===== */

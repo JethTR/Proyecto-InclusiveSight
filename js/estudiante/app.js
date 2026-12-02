@@ -8,7 +8,9 @@ import { iniciarInterruptores } from '../compartido/componentes/interruptor.js';
 import { cargarDatos, buscarDestino } from '../compartido/servicios/datos.js';
 import { anunciar } from '../compartido/servicios/anuncios.js';
 import { decir } from './servicios/voz.js';
-import { vibrar } from './servicios/vibracion.js';
+import { avisar } from './servicios/vibracion.js';
+import { prepararAlarma } from './servicios/alarma.js';
+import { sedeElegida, AVISO_CAMBIO_SEDE } from '../compartido/servicios/sedes.js';
 import { leerNotificaciones } from './servicios/preferencias.js';
 import { vigilar } from './servicios/recordatorios.js';
 import { iniciarRouter } from '../compartido/nucleo/router.js';
@@ -30,12 +32,15 @@ const VISTAS = {
   'modo-guia': { funcion: 'ajustes' },
   intensidad: { funcion: 'ajustes' },
   instrucciones: { funcion: 'ajustes' },
+  campus: { funcion: 'ajustes' },
   ruta: { funcion: 'ruta-guiada', fragmento: RUTA_GUIADA },
   guia: { funcion: 'ruta-guiada', fragmento: RUTA_GUIADA },
   'contacto-emergencia': { funcion: 'ruta-guiada', fragmento: RUTA_GUIADA },
   'mis-rutas': { funcion: 'mis-rutas', fragmento: REGISTRADO, requiereCuenta: true },
   avisos: { funcion: 'avisos', fragmento: REGISTRADO, requiereCuenta: true },
   cuenta: { funcion: 'cuenta', fragmento: REGISTRADO, requiereCuenta: true },
+  // Lo que ve el invitado en lugar de mis-rutas, avisos y cuenta
+  'sin-cuenta': { funcion: 'sin-cuenta' },
 };
 
 const usuario = usuarioActual();
@@ -54,6 +59,31 @@ document.addEventListener('fragmento-cargado', llenarUsuario);
 iniciarCampos();
 iniciarDialogosDeAyuda();
 iniciarInterruptores();
+// La alarma sonora (en lugar de la vibración) necesita que el audio se active con el primer toque
+prepararAlarma();
+
+/** Nombre del campus elegido: en el inicio y en ajustes (también en los fragmentos que se cargan después). */
+async function llenarSede() {
+  const sede = await sedeElegida();
+  for (const el of document.querySelectorAll('[data-dato="sede-nombre"]')) el.textContent = sede.nombre;
+}
+
+llenarSede();
+document.addEventListener('fragmento-cargado', llenarSede);
+
+// Al cambiar de campus la app se recarga (ajustes.js); después de recargar se avisa en qué campus está
+try {
+  const cambio = sessionStorage.getItem(AVISO_CAMBIO_SEDE);
+  if (cambio) {
+    sessionStorage.removeItem(AVISO_CAMBIO_SEDE);
+    setTimeout(() => {
+      anunciar(cambio);
+      decir(cambio, { forzar: true });
+    }, 600);
+  }
+} catch {
+  // Sin sessionStorage no hay aviso; el nombre del campus igual se ve en pantalla
+}
 
 document.addEventListener('click', (evento) => {
   if (evento.target.closest('[data-accion="cerrar-sesion"]')) {
@@ -81,11 +111,19 @@ async function vigilarRecordatorios() {
       const texto = `Recordatorio: sal ahora hacia ${destino?.nombre ?? 'tu destino'} para llegar a las ${recordatorio.hora}.`;
       anunciar(texto);
       if (notificaciones.canal === 'voz') decir(texto, { forzar: true });
-      if (notificaciones.canal !== 'pantalla') vibrar('llegada', { forzar: true });
+      if (notificaciones.canal !== 'pantalla') avisar('llegada', { forzar: true });
     },
   });
 }
 
 if (usuario) vigilarRecordatorios();
 
-iniciarRouter({ vistas: VISTAS, vistaInicial: 'buscar', esRegistrado: Boolean(usuario), acceso: 'auth.html#iniciar-sesion', rutaEstilo, rutaModulo });
+iniciarRouter({
+  vistas: VISTAS,
+  vistaInicial: 'buscar',
+  esRegistrado: Boolean(usuario),
+  acceso: 'auth.html#iniciar-sesion',
+  vistaSinCuenta: 'sin-cuenta',
+  rutaEstilo,
+  rutaModulo,
+});

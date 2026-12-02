@@ -4,8 +4,10 @@
 import { leerDelUsuario, guardarDelUsuario } from './datos-usuario.js';
 
 // Valores por defecto del mockup: voz y vibración (CA074), pulso medio, intensidad media,
-// instrucciones breves y voz a velocidad normal (x1)
-const GUIA_POR_DEFECTO = { modo: 'voz-vibracion', pulso: 'medio', intensidad: 2, detalle: 'breves', velocidadVoz: 1 };
+// instrucciones breves y voz a velocidad normal (x1). La alarma sonora usa el tono medio.
+// "aviso" (vibración, alarma o ambas) no tiene valor por defecto: si no se eligió, depende de si el dispositivo
+// puede vibrar (avisoElegido en js/estudiante/servicios/vibracion.js).
+const GUIA_POR_DEFECTO = { modo: 'voz-vibracion', pulso: 'medio', intensidad: 2, tono: 'medio', detalle: 'breves', velocidadVoz: 1 };
 const NOTIFICACIONES_POR_DEFECTO = { zonas: true, recordatorios: true, sistema: false, canal: 'voz' };
 
 // Velocidades de la voz: de x0.5 a x2, de 0.25 en 0.25
@@ -27,6 +29,8 @@ export const NOMBRES = {
   modo: { 'voz-vibracion': 'Voz y vibración', vibracion: 'Solo vibración', voz: 'Solo voz' },
   pulso: { largo: 'Pulso largo', medio: 'Pulso medio', suave: 'Pulso suave' },
   intensidad: { 1: 'Baja', 2: 'Media', 3: 'Alta' },
+  aviso: { vibracion: 'Vibración', alarma: 'Alarma sonora', ambas: 'Vibración y alarma' },
+  tono: { grave: 'Tono grave', medio: 'Tono medio', agudo: 'Tono agudo' },
   velocidad: nombreVelocidad,
   detalle: { breves: 'Breves', detalladas: 'Detalladas' },
 };

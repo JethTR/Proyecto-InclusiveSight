@@ -48,6 +48,7 @@ Un `FeatureCollection` con coordenadas `[longitud, latitud]` (WGS84). Cada eleme
 | `ascensor` | Point | `pisos` | Une los pisos que tengan pasillos (alternativa sin escaleras) |
 | `destino` | Point | `id`, `nombre`, `categoria`, `edificio`, `piso`, opcionales `llegada` (texto al llegar) y `punto` (punto de referencia asociado) | Lo que se busca en la app |
 | `punto` | Point | `id` (código), `tecnologia` (`BLE` o `NFC`), `edificio`, `piso`, `referencia`, opcionales `mensaje`, `activo`, `bateria`, `ultima_senal` | Puntos de referencia. Se gestionan en el panel |
+| `zona` | Polygon | `id`, `nombre` | Área al aire libre que solo se dibuja (rotonda, plaza, jardín). Para caminar por ella hacen falta pasillos |
 
 Reglas:
 
@@ -76,6 +77,8 @@ Ejemplo mínimo:
 ```
 
 El mapa de ejemplo completo (edificios A, B y C del mockup) está en `assets/datos/campus.geojson`.
+
+**Varios campus:** la app del estudiante puede elegir entre los campus de `assets/datos/sedes.json` (por ahora, Campus Central y Campus Norte; ver [estudiante.md](estudiante.md#varios-campus)). El panel trabaja con el **primero de la lista** (el campus principal): lo que se guarda o se exporta desde el panel solo cambia ese campus. Para cambiar otro campus se edita su archivo `.geojson` en `assets/datos/`.
 
 ## Cálculo de rutas (A\*)
 

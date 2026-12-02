@@ -8,8 +8,8 @@ import { abrirDialogo } from '../../../compartido/componentes/dialogo.js';
 import { clonar, llenar } from '../../../compartido/componentes/plantillas.js';
 import { mostrarError, limpiarError } from '../../../compartido/componentes/campo.js';
 import { decir, callar } from '../../servicios/voz.js';
-import { vibrar, PATRONES } from '../../servicios/vibracion.js';
-import { leerPreferencias } from '../../servicios/preferencias.js';
+import { avisar, avisoElegido, PATRONES } from '../../servicios/vibracion.js';
+import { leerPreferencias, NOMBRES } from '../../servicios/preferencias.js';
 import { obtenerUbicacion, seguirRuta } from '../../servicios/ubicacion.js';
 import { agregarReciente, esFavorito, agregarFavorito, quitarFavorito } from '../../servicios/rutas-guardadas.js';
 import { leerContacto, guardarContacto } from '../../servicios/contacto-emergencia.js';
@@ -41,7 +41,7 @@ function vozDelPaso(paso) {
 function emitirPaso(paso) {
   // Al pasar por un punto de referencia activo se dice también su mensaje (HU-0041)
   decir([vozDelPaso(paso), paso.mensajePunto].filter(Boolean).join('. '));
-  if (VIBRACIONES[paso.tipo]) vibrar(VIBRACIONES[paso.tipo]);
+  if (VIBRACIONES[paso.tipo]) avisar(VIBRACIONES[paso.tipo]);
 }
 
 /* ===== Pintar la guía ===== */
@@ -74,16 +74,21 @@ function pintarInstruccion() {
   const preferencias = leerPreferencias();
   const tarjeta = $('.instruccion', seccionGuia());
   const patron = VIBRACIONES[paso.tipo];
+  // Vibración, alarma sonora o ambas (Ajustes → Vibración y alarma)
+  const forma = avisoElegido(preferencias);
+  const detalle = patron ? PATRONES[patron].detalle : '';
   llenar(tarjeta, {
     'instruccion-icono': ICONOS[paso.tipo],
     'instruccion-texto': textoDelPaso(paso),
-    'instruccion-vibracion': patron ? `: ${PATRONES[patron].detalle}` : '',
+    'instruccion-canal': NOMBRES.aviso[forma],
+    'instruccion-vibracion': patron ? `: ${forma === 'alarma' ? detalle.replace(/pulso/g, 'pitido') : detalle}` : '',
   });
   const voz = $('[data-dato="instruccion-voz"]', tarjeta);
   voz.hidden = !paso.voz || preferencias.modo === 'vibracion';
   voz.textContent = paso.voz ? `Voz: «${paso.voz}»` : '';
   $('[data-canal="voz"]', tarjeta).hidden = preferencias.modo === 'vibracion';
   $('[data-canal="vibracion"]', tarjeta).hidden = preferencias.modo === 'voz';
+  $('[data-canal="vibracion"] .icono', tarjeta).textContent = forma === 'alarma' ? 'notifications_active' : 'vibration';
 
   // Zona de riesgo en el paso siguiente: aviso amarillo (M3)
   const siguiente = guia.ruta.pasos[guia.indice + 1];
@@ -119,7 +124,7 @@ function iniciarGuia(destino) {
   // CA097: al iniciar se anuncian la distancia total, el tiempo y la primera instrucción
   const primero = pasoActual();
   decir(`Ruta a ${destino.nombre}. ${ruta.distancia} metros, unos ${ruta.tiempo} minutos. ${vozDelPaso(primero)}`);
-  if (VIBRACIONES[primero.tipo]) vibrar(VIBRACIONES[primero.tipo]);
+  if (VIBRACIONES[primero.tipo]) avisar(VIBRACIONES[primero.tipo]);
   guia.seguimiento = seguirRuta(avanzar);
 }
 
@@ -161,7 +166,7 @@ function alertarRiesgo(paso) {
     'riesgo-texto': paso.detalle ?? '',
   });
   mostrarEstado('alerta-riesgo');
-  vibrar('riesgo');
+  avisar('riesgo');
   decir(`${paso.texto}. ${paso.detalle ?? ''}`, { forzar: true });
 }
 
@@ -244,7 +249,7 @@ function llegar() {
   llenar(seccionGuia(), { 'llegada-indicacion': destino.llegada ?? '' });
   actualizarFavorito();
   mostrarEstado('llegada');
-  vibrar('llegada');
+  avisar('llegada');
   decir(`Llegaste a ${destino.nombre}. ${destino.llegada ?? ''}`);
 }
 
@@ -252,7 +257,7 @@ function repetir() {
   if (guia.estado === 'llegada') {
     const { destino } = guia.ruta;
     decir(`Llegaste a ${destino.nombre}. ${destino.llegada ?? ''}`, { forzar: true });
-    vibrar('llegada');
+    avisar('llegada');
     return;
   }
   emitirPaso(pasoActual());
