@@ -8,6 +8,7 @@ import { sedeElegida } from './sedes.js';
 import { elementos, buscarElemento } from '../mapa/geojson.js';
 import { construirGrafo, nodoDe } from '../mapa/grafo.js';
 import { buscarRuta } from '../mapa/a-estrella.js';
+import { zonaDePunto } from './uso.js';
 
 const METROS_POR_MINUTO = 60; // paso tranquilo, ~1 m/s
 
@@ -106,6 +107,8 @@ function armarDatos(campus) {
     avisos: campus.avisos ?? [],
     destinos,
     ubicacionSimulada,
+    // Dónde se esperaba detectar a la persona: se usa en los reportes cuando no hay señal (CA175)
+    zonaEsperada: zonaDePunto(mapa, puntoActual),
     mapa,
     grafo,
     origen,

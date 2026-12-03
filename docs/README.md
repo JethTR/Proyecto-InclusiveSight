@@ -43,7 +43,7 @@ Sigue la estructura que pide el handbook (página 10): solo las carpetas princip
 │   ├── main.js           ← JavaScript principal de la portada
 │   ├── compartido/       ← lo que usan la app y el panel
 │   │   ├── componentes/  ← diálogos, campos, interruptores, plantillas, cuenta regresiva
-│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, almacenamiento, anuncios para lector de pantalla
+│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, registro anónimo de uso, almacenamiento, anuncios
 │   │   ├── mapa/         ← GeoJSON: validación, grafo de caminos, algoritmo A* y dibujo en SVG
 │   │   └── nucleo/       ← router.js
 │   ├── estudiante/       ← app.js (arranque) + servicios/ + funciones/<función>/
@@ -115,11 +115,11 @@ No se usan `assets/fonts/` ni `assets/videos/`: las fuentes (Atkinson Hyperlegib
 - HU-0008: el panel avisa de puntos inactivos.
 - HU-0009: preferencias de notificación.
 - HU-0016: ayuda contextual en cada pantalla.
+- HU-0045 a HU-0048: reportes del panel (Panel → Reportes): uso del sistema, destinos y rutas más usados, zonas problemáticas y sin cobertura, y exportación en PDF o CSV.
 
 **No implementadas:**
 - HU-0010 a HU-0013 (TalkBack y VoiceOver): dependen del lector de pantalla del sistema. La app las facilita con HTML semántico, etiquetas y anuncios.
 - HU-0043 y HU-0044: zonas de riesgo y cierres temporales desde el panel.
-- HU-0045 a HU-0048: reportes y métricas.
 
 Para probar las funciones de cuenta, crea una cuenta en la app. El panel tiene una cuenta de prueba documentada en [`administrador.md`](administrador.md).
 
@@ -162,6 +162,9 @@ Por eso el backend opcional (API en Node.js sin frameworks, base de datos SQLite
 - La ruta guiada se puede iniciar también en escritorio, tomando como modelo la versión móvil.
 - Varios campus: el estudiante elige entre Campus Central y Campus Norte («Cambiar campus» en el inicio o Ajustes → Campus). El Campus Norte tiene una rotonda frente a la entrada, los pabellones A al H (9 aulas cada uno, con códigos como B-012: piso 1, aula 2), aulas magnas, laboratorios, comedores, Starbucks y la biblioteca de 7 pisos en el Pabellón I. El panel del coordinador elige qué campus administra (selector arriba, en todas sus pantallas). Detalle en [`estudiante.md`](estudiante.md#varios-campus).
 - Alarma sonora en lugar de la vibración: por defecto se usa donde el dispositivo no puede vibrar (iPhone, computadoras), y se puede elegir vibración, alarma o ambas.
+- En el celular, el inicio le dice al invitado que está como invitado y que crear una cuenta es opcional (en escritorio lo dice el menú lateral).
+- Reportes: la app anota de forma anónima cada ruta iniciada y completada, cada pedido de ayuda, cada desvío y cada vez que no detectó un punto de referencia. Como no hay servidor, esos datos quedan en el navegador donde se usó la app; por eso el panel también ofrece datos de ejemplo, marcados como tales y que se pueden quitar. Detalle en [`administrador.md`](administrador.md#reportes).
+- El panel cierra la sesión tras 30 minutos sin actividad (avisa un minuto antes con «Seguir conectado»). En celular, «Cerrar sesión» está en la barra de arriba del panel.
 - El invitado también ve Mis rutas, Avisos y Cuenta. Al abrirlas aparece un aviso que explica para qué sirve la cuenta, con «Crear cuenta» e «Iniciar sesión»; al terminar, vuelve a esa sección.
 
 ## Pendientes antes de la entrega

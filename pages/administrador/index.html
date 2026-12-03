@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=account_balance,account_circle,add,apartment,arrow_back,battery_alert,battery_full,block,bluetooth,check,check_circle,co_present,dashboard,door_open,download,history,layers,local_cafe,local_library,location_city,location_on,lock,login,logout,mail,map,meeting_room,nfc,notifications_active,park,replay,restart_alt,restaurant,route,science,search,sensors,sensors_off,support_agent,upload,upload_file,volume_up,warning,wc&amp;display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=account_balance,account_circle,add,apartment,arrow_back,bar_chart,battery_alert,battery_full,block,bluetooth,check,check_circle,co_present,dashboard,door_open,download,history,layers,local_cafe,local_library,location_city,location_on,lock,login,logout,mail,map,meeting_room,nfc,notifications_active,park,replay,restart_alt,restaurant,route,science,search,sensors,sensors_off,support_agent,timer,upload,upload_file,volume_up,warning,wc&amp;display=block">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/administrador/acceso.css">
 </head>
@@ -29,6 +29,8 @@
       <h1 id="titulo-acceso">Ingresa con tu cuenta institucional</h1>
       <form class="formulario" novalidate data-formulario="acceso-panel">
         <!-- 1.5: cuenta que existe pero no es de coordinación -->
+        <!-- La sesión se cerró tras 30 minutos sin actividad -->
+        <p class="aviso-panel" id="acceso-inactividad" role="status" hidden><span class="icono material-symbols-rounded" aria-hidden="true">timer</span> <span>Tu sesión se cerró tras 30 minutos sin actividad. Vuelve a ingresar para continuar.</span></p>
         <div class="aviso-panel" id="acceso-no-autorizada" role="alert" hidden>
           <span class="icono material-symbols-rounded" aria-hidden="true">warning</span>
           <p><strong>Esta cuenta no está autorizada para el panel</strong> Usa tu correo @universidad.edu.pe.</p>

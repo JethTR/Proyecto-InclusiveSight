@@ -10,6 +10,8 @@ import { mostrarError, limpiarError } from '../../../compartido/componentes/camp
 import { decir, callar } from '../../servicios/voz.js';
 import { avisar, avisoElegido, PATRONES } from '../../servicios/vibracion.js';
 import { leerPreferencias, NOMBRES } from '../../servicios/preferencias.js';
+import { registrarUso } from '../../servicios/registro-uso.js';
+import { zonaCercana } from '../../../compartido/servicios/uso.js';
 import { obtenerUbicacion, seguirRuta } from '../../servicios/ubicacion.js';
 import { agregarReciente, esFavorito, agregarFavorito, quitarFavorito } from '../../servicios/rutas-guardadas.js';
 import { leerContacto, guardarContacto } from '../../servicios/contacto-emergencia.js';
@@ -108,12 +110,15 @@ function iniciarGuia(destino) {
   detenerGuia();
   const ruta = calcularRuta(datos, destino);
   if (!ruta) {
-    // CA096: sin un punto de referencia cerca no se puede calcular la ruta
+    // CA096: sin un punto de referencia cerca no se puede calcular la ruta. Queda en los reportes (CA175)
+    registrarUso(datos, 'sin-senal', { destino: destino.id, zona: datos.zonaEsperada });
     anunciarAlLlegar('No pudimos detectar tu ubicación. Acércate a un ingreso o a un pasillo principal e inténtalo de nuevo.');
     location.replace(`#destino/${encodeURIComponent(destino.id)}`);
     return;
   }
-  guia = { ruta, indice: 0, estado: 'en-curso', seguimiento: null };
+  guia = { ruta, indice: 0, estado: 'en-curso', seguimiento: null, inicio: Date.now(), ayuda: false };
+  // Reportes del panel (HU-0045, HU-0046): ruta iniciada, anónima
+  registrarUso(datos, 'ruta-iniciada', { destino: destino.id, origen: datos.ubicacionSimulada?.punto, modo: leerPreferencias().modo });
   // Con cuenta queda a nombre del usuario; como visitante, en este dispositivo (Recientes del inicio)
   agregarReciente(destino.id);
 
@@ -172,6 +177,8 @@ function alertarRiesgo(paso) {
 
 /** 4.2: busca con A* otra ruta sin escaleras desde donde está la persona y retoma la guía. */
 function buscarOtraRuta() {
+  // CA110: cada desvío se registra de forma anónima para los reportes (zona: el punto más cercano)
+  registrarUso(datos, 'desvio', { destino: guia.ruta.destino.id, zona: zonaCercana(datos.mapa, datos.grafo, pasoActual().nodo) });
   const nueva = recalcularSinEscaleras(datos, guia.ruta, guia.indice);
   if (!nueva) {
     const texto = 'No hay otra ruta sin escaleras. Avanza con cuidado.';
@@ -233,6 +240,8 @@ function pedirAyuda() {
 function enviarPedidoDeAyuda(evento) {
   evento.preventDefault();
   const mensaje = $('[data-mensaje="ayuda-enviada"]', seccionGuia());
+  guia.ayuda = true;
+  registrarUso(datos, 'ayuda', { destino: guia.ruta.destino.id, zona: zonaCercana(datos.mapa, datos.grafo, pasoActual().nodo) });
   mensaje.textContent = 'Enviamos tu ubicación al personal de apoyo. Te avisaremos cuando la ayuda esté en camino.';
   mensaje.hidden = false;
   decir(mensaje.textContent, { forzar: true });
@@ -246,6 +255,12 @@ function enviarPedidoDeAyuda(evento) {
 function llegar() {
   guia.seguimiento.detener();
   const { destino } = guia.ruta;
+  registrarUso(datos, 'ruta-completada', {
+    destino: destino.id,
+    origen: datos.ubicacionSimulada?.punto,
+    segundos: Math.round((Date.now() - guia.inicio) / 1000),
+    ayuda: guia.ayuda,
+  });
   llenar(seccionGuia(), { 'llegada-indicacion': destino.llegada ?? '' });
   actualizarFavorito();
   mostrarEstado('llegada');

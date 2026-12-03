@@ -6,6 +6,7 @@ import * as cuenta from '../../../compartido/servicios/cuenta.js';
 import { iniciarCampos, correoValido, mostrarError, limpiarError } from '../../../compartido/componentes/campo.js';
 import { iniciarCuentaRegresiva, detenerCuentaRegresiva } from '../../../compartido/componentes/cuenta-regresiva.js';
 import { anunciar } from '../../../compartido/servicios/anuncios.js';
+import { registrarActividad, MOTIVO_CIERRE } from '../../servicios/inactividad.js';
 
 // Cuenta de prueba de desarrollo (documentada en docs/administrador.md). Se borra cuando haya backend.
 const CUENTA_DE_PRUEBA = {
@@ -66,6 +67,7 @@ async function ingresar(evento) {
 
   const resultado = await cuenta.iniciarSesion(correo.value, clave.value, { ambito: 'panel', rol: 'administrador' });
   if (resultado.ok) {
+    registrarActividad(); // el contador de inactividad empieza al entrar
     location.href = 'panel.html';
     return;
   }
@@ -81,6 +83,16 @@ async function ingresar(evento) {
     $('acceso-error').hidden = false;
     correo.focus();
   }
+}
+
+// Si se volvió aquí porque la sesión venció por inactividad, se explica por qué
+try {
+  if (sessionStorage.getItem(MOTIVO_CIERRE) === 'inactividad') {
+    sessionStorage.removeItem(MOTIVO_CIERRE);
+    $('acceso-inactividad').hidden = false;
+  }
+} catch {
+  // Sin sessionStorage no hay mensaje
 }
 
 await cuenta.asegurarCuenta(CUENTA_DE_PRUEBA);

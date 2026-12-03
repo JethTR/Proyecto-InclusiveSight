@@ -8,6 +8,7 @@ import { clonar, llenar } from '../../../compartido/componentes/plantillas.js';
 import { dibujarMapa } from '../../../compartido/mapa/dibujar.js';
 import { buscarRuta } from '../../../compartido/mapa/a-estrella.js';
 import { obtenerUbicacion } from '../../servicios/ubicacion.js';
+import { registrarUso } from '../../servicios/registro-uso.js';
 import { decir, escuchar, puedeEscuchar, detenerEscucha } from '../../servicios/voz.js';
 import { esFavorito, agregarFavorito, quitarFavorito, recientes, fechaCorta } from '../../servicios/rutas-guardadas.js';
 
@@ -206,7 +207,11 @@ function mostrarCerca() {
   tarjeta.hidden = !ubicacion;
   cercanos.hidden = !ubicacion;
   $('[data-mensaje="sin-ubicacion"]', parte).hidden = Boolean(ubicacion);
-  if (!ubicacion) return;
+  if (!ubicacion) {
+    // No se detectó ningún punto de referencia: queda en los reportes de zonas sin cobertura (CA175)
+    registrarUso(datos, 'sin-senal', { zona: datos.zonaEsperada });
+    return;
+  }
 
   llenar(tarjeta, { 'ubicacion-actual': ubicacion.texto });
   const filas = ubicacion.cercanos

@@ -9,6 +9,7 @@ import { iniciarInterruptores } from '../compartido/componentes/interruptor.js';
 import { llenar } from '../compartido/componentes/plantillas.js';
 import { iniciarRouter } from '../compartido/nucleo/router.js';
 import { contarPuntos } from './servicios/estado-puntos.js';
+import { vigilarInactividad, olvidarActividad } from './servicios/inactividad.js';
 
 // CSS y JS de cada función, relativos a este archivo (js/administrador/app.js)
 const rutaEstilo = (funcion) => new URL(`../../css/administrador/${funcion}.css`, import.meta.url).href;
@@ -18,6 +19,7 @@ const VISTAS = {
   resumen: { funcion: 'resumen' },
   puntos: { funcion: 'puntos' },
   mapa: { funcion: 'mapa' },
+  reportes: { funcion: 'reportes' },
 };
 
 // El panel recuerda su propio campus: elegir uno aquí no cambia el de la app del estudiante
@@ -49,12 +51,15 @@ if (!usuario || usuario.rol !== 'administrador') {
   actualizarAlertas();
   document.addEventListener('campus-cambiado', actualizarAlertas);
 
+  // Cierre de sesión tras 30 minutos sin actividad
+  vigilarInactividad(document.getElementById('dialogo-inactividad'));
   iniciarSelectorCampus();
   iniciarCampos();
   iniciarInterruptores();
   document.addEventListener('click', (evento) => {
     if (!evento.target.closest('[data-accion="cerrar-sesion"]')) return;
     cerrarSesion('panel');
+    olvidarActividad();
     location.href = 'index.html';
   });
 

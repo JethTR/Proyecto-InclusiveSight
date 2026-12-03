@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=account_balance,account_circle,add,apartment,arrow_back,battery_alert,battery_full,block,bluetooth,check,check_circle,co_present,dashboard,door_open,download,history,layers,local_cafe,local_library,location_city,location_on,lock,login,logout,mail,map,meeting_room,nfc,notifications_active,park,replay,restart_alt,restaurant,route,science,search,sensors,sensors_off,support_agent,upload,upload_file,volume_up,warning,wc&amp;display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=account_balance,account_circle,add,add_location_alt,apartment,arrow_back,bar_chart,battery_alert,battery_full,block,bluetooth,calendar_month,check,check_circle,co_present,dashboard,door_open,download,group,history,layers,local_cafe,local_library,location_city,location_on,lock,login,logout,mail,map,meeting_room,nfc,notifications_active,park,picture_as_pdf,record_voice_over,replay,restart_alt,restaurant,route,science,search,sensors,sensors_off,signal_disconnected,sos,support_agent,table_chart,table_view,timer,upload,upload_file,volume_up,warning,wc&amp;display=block">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/administrador/panel.css">
   <!-- El CSS y el JS de cada función (funciones/<función>/) los carga el router al entrar a ella -->
 </head>
 <!--
   Panel del coordinador: Resumen (9.1), Puntos de referencia (9.2, 9.3 y 9.4) y Mapa del campus (9.5 + carga del GeoJSON).
-  Mismo sistema que la app del estudiante: una <section class="vista"> por hash (#resumen, #puntos, #mapa),
+  Mismo sistema que la app del estudiante: una <section class="vista"> por hash (#resumen, #puntos, #mapa, #reportes),
   partes con #vista/parte (#puntos/registrar, #puntos/editar/<código>) y textos con data-dato.
   Lo que se guarda aquí lo usa la app del estudiante (js/compartido/servicios/campus.js).
 -->
@@ -36,6 +36,7 @@
           <li><a class="menu-item" href="#resumen"><span class="icono material-symbols-rounded" aria-hidden="true">dashboard</span> <span>Resumen</span></a></li>
           <li><a class="menu-item" href="#puntos"><span class="icono material-symbols-rounded" aria-hidden="true">sensors</span> <span>Puntos de referencia</span></a></li>
           <li><a class="menu-item" href="#mapa"><span class="icono material-symbols-rounded" aria-hidden="true">map</span> <span>Mapa del campus</span></a></li>
+          <li><a class="menu-item" href="#reportes"><span class="icono material-symbols-rounded" aria-hidden="true">bar_chart</span> <span>Reportes</span></a></li>
         </ul>
       </nav>
       <section class="sesion" aria-label="Sesión">
@@ -54,6 +55,8 @@
         </p>
         <a class="boton boton-principal boton-alertas" href="#puntos/inactivos"><span class="icono material-symbols-rounded" aria-hidden="true">notifications_active</span> <span>Alertas (<span data-dato="alertas">0</span>)</span></a>
         <p class="panel-usuario"><span class="icono material-symbols-rounded" aria-hidden="true">account_circle</span> <span data-dato="usuario-nombre"></span></p>
+        <!-- En celular el menú lateral es la barra de abajo y no muestra «Cerrar sesión»: el botón va aquí -->
+        <button class="boton boton-secundario boton-salir" type="button" data-accion="cerrar-sesion" data-dispositivo="movil"><span class="icono material-symbols-rounded" aria-hidden="true">logout</span> Cerrar sesión</button>
       </div>
 
       <div class="mensaje-carga" data-mensaje="error-carga" role="alert" hidden>
@@ -114,6 +117,184 @@
             <p class="nota" data-mensaje="sin-actividad" hidden>Todavía no hay actividad. Aquí aparecerán los puntos que registres o edites y los mapas que cargues.</p>
           </section>
         </div>
+      </section>
+
+      <!-- ============ reportes · 10.1, 10.2, 10.3 y 10.4 (HU-0045 a HU-0048) ============
+           #reportes (uso), #reportes/mas-usados y #reportes/zonas. Las cifras salen del registro anónimo de uso
+           de la app (js/compartido/servicios/uso.js) y, si se eligen, de datos de ejemplo marcados como tales. -->
+      <section class="vista" id="vista-reportes" data-vista="reportes" aria-labelledby="titulo-reportes" hidden>
+        <header class="barra-superior">
+          <h1 id="titulo-reportes" tabindex="-1">Reportes</h1>
+        </header>
+        <div class="contenido">
+          <div class="reportes-herramientas">
+            <nav class="pestanas" aria-label="Tipo de reporte">
+              <ul>
+                <li><a class="pestana" href="#reportes" data-pestana="uso">Uso</a></li>
+                <li><a class="pestana" href="#reportes/mas-usados" data-pestana="mas-usados">Más usados</a></li>
+                <li><a class="pestana" href="#reportes/zonas" data-pestana="zonas">Zonas problemáticas</a></li>
+              </ul>
+            </nav>
+            <div class="filtros" role="group" aria-label="Periodo del reporte">
+              <button class="chip" type="button" data-periodo="7" aria-pressed="true">7 días</button>
+              <button class="chip" type="button" data-periodo="30" aria-pressed="false">30 días</button>
+              <button class="chip" type="button" data-periodo="182" aria-pressed="false">Semestre</button>
+            </div>
+            <button class="boton boton-principal boton-exportar" type="button" data-accion="exportar-reporte" aria-haspopup="dialog" aria-controls="dialogo-exportar"><span class="icono material-symbols-rounded" aria-hidden="true">download</span> Exportar</button>
+          </div>
+
+          <div class="reportes-opciones">
+            <div class="campo campo-en-linea">
+              <label class="campo-etiqueta" for="reporte-edificio">Edificio</label>
+              <div class="campo-control"><select id="reporte-edificio" data-lista="reporte-edificios"></select></div>
+            </div>
+            <label class="casilla"><input type="checkbox" id="incluir-ejemplo" checked> Incluir datos de ejemplo</label>
+          </div>
+          <p class="nota" data-dato="origen-datos"></p>
+          <p class="visualmente-oculto" aria-live="polite" data-dato="reporte-anuncio"></p>
+
+          <!-- 10.1 · Dashboard de uso (HU-0045) -->
+          <div class="reporte" data-reporte="uso">
+            <ul class="indicadores">
+              <li class="indicador">
+                <p class="indicador-titulo"><span class="icono material-symbols-rounded" aria-hidden="true">route</span> Rutas completadas</p>
+                <p class="indicador-valor" data-dato="completadas"></p>
+                <p class="indicador-detalle" data-dato="completadas-detalle"></p>
+              </li>
+              <li class="indicador">
+                <p class="indicador-titulo"><span class="icono material-symbols-rounded" aria-hidden="true">group</span> Estudiantes activos</p>
+                <p class="indicador-valor" data-dato="estudiantes"></p>
+                <p class="indicador-detalle">con al menos una ruta (anónimos)</p>
+              </li>
+              <li class="indicador" data-indicador="ayudas">
+                <p class="indicador-titulo"><span class="icono material-symbols-rounded" aria-hidden="true">sos</span> Ayudas pedidas</p>
+                <p class="indicador-valor" data-dato="ayudas"></p>
+                <p class="indicador-detalle" data-dato="ayudas-detalle"></p>
+              </li>
+              <li class="indicador">
+                <p class="indicador-titulo"><span class="icono material-symbols-rounded" aria-hidden="true">timer</span> Tiempo medio</p>
+                <p class="indicador-valor" data-dato="tiempo"></p>
+                <p class="indicador-detalle">por ruta guiada</p>
+              </li>
+            </ul>
+            <div class="reportes-columnas">
+              <section class="tarjeta" aria-labelledby="titulo-rutas-periodo">
+                <h2 class="tarjeta-titulo" id="titulo-rutas-periodo"><span class="icono material-symbols-rounded" aria-hidden="true">bar_chart</span> <span data-dato="titulo-grafico">Rutas por día</span></h2>
+                <!-- El gráfico es visual; los mismos datos están en la tabla de abajo (CA170) -->
+                <div class="grafico-barras" aria-hidden="true" data-lista="grafico-rutas"></div>
+                <details class="tabla-alternativa">
+                  <summary>Ver estos datos en una tabla</summary>
+                  <div class="tabla-contenedor">
+                    <table class="tabla">
+                      <thead><tr><th scope="col" data-dato="columna-periodo">Día</th><th scope="col">Rutas iniciadas</th><th scope="col">Rutas completadas</th></tr></thead>
+                      <tbody data-lista="tabla-rutas"></tbody>
+                    </table>
+                  </div>
+                </details>
+              </section>
+              <section class="tarjeta" aria-labelledby="titulo-modos">
+                <h2 class="tarjeta-titulo" id="titulo-modos"><span class="icono material-symbols-rounded" aria-hidden="true">record_voice_over</span> Modo de guía elegido</h2>
+                <table class="tabla tabla-barras">
+                  <thead><tr><th scope="col">Modo</th><th scope="col"><span class="visualmente-oculto">Proporción</span></th><th scope="col">Rutas</th></tr></thead>
+                  <tbody data-lista="modos"></tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+
+          <!-- 10.2 · Rutas y destinos más usados (HU-0046) -->
+          <div class="reporte" data-reporte="mas-usados" hidden>
+            <div class="reportes-columnas">
+              <section class="tarjeta" aria-labelledby="titulo-destinos-usados">
+                <h2 class="tarjeta-titulo" id="titulo-destinos-usados"><span class="icono material-symbols-rounded" aria-hidden="true">location_on</span> Destinos más usados</h2>
+                <div class="tabla-contenedor">
+                  <table class="tabla tabla-barras">
+                    <thead><tr><th scope="col">Destino</th><th scope="col"><span class="visualmente-oculto">Proporción</span></th><th scope="col">Recorridos</th><th scope="col">Llegada</th></tr></thead>
+                    <tbody data-lista="destinos-usados"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="tarjeta" aria-labelledby="titulo-rutas-usadas">
+                <h2 class="tarjeta-titulo" id="titulo-rutas-usadas"><span class="icono material-symbols-rounded" aria-hidden="true">route</span> Rutas más recorridas</h2>
+                <div class="tabla-contenedor">
+                  <table class="tabla tabla-barras">
+                    <thead><tr><th scope="col">Ruta</th><th scope="col"><span class="visualmente-oculto">Proporción</span></th><th scope="col">Recorridos</th><th scope="col">Llegada</th></tr></thead>
+                    <tbody data-lista="rutas-usadas"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <p class="nota">Top 10 del periodo. «Llegada»: porcentaje de rutas iniciadas que terminaron en el destino.</p>
+          </div>
+
+          <!-- 10.3 · Zonas problemáticas y sin cobertura (HU-0047) -->
+          <div class="reporte" data-reporte="zonas" hidden>
+            <div class="reportes-columnas">
+              <section class="tarjeta tarjeta-mapa" aria-labelledby="titulo-incidencias">
+                <h2 class="tarjeta-titulo" id="titulo-incidencias"><span class="icono material-symbols-rounded" aria-hidden="true">map</span> Dónde ocurren más incidencias</h2>
+                <figure class="mapa">
+                  <div class="mapa-lienzo"></div>
+                  <figcaption data-dato="incidencias-descripcion"></figcaption>
+                </figure>
+              </section>
+              <section class="tarjeta" aria-labelledby="titulo-resumen-zonas">
+                <h2 class="tarjeta-titulo" id="titulo-resumen-zonas"><span class="icono material-symbols-rounded" aria-hidden="true">table_chart</span> Resumen por zona</h2>
+                <div class="tabla-contenedor">
+                  <table class="tabla">
+                    <thead><tr><th scope="col">Zona</th><th scope="col">Desvíos</th><th scope="col">Ayudas</th><th scope="col">Sin señal</th><th scope="col">Estado</th></tr></thead>
+                    <tbody data-lista="zonas"></tbody>
+                  </table>
+                </div>
+                <p class="nota">«Sin cobertura»: la app no detectó el punto de referencia; conviene revisar ese punto o instalar uno nuevo. «Revisar»: muchos desvíos o ayudas.</p>
+              </section>
+            </div>
+            <section class="tarjeta" aria-labelledby="titulo-candidatas">
+              <h2 class="tarjeta-titulo" id="titulo-candidatas"><span class="icono material-symbols-rounded" aria-hidden="true">add_location_alt</span> Candidatas para nuevos puntos</h2>
+              <p class="nota">Pisos con destinos y sin ningún punto de referencia activo, y zonas sin cobertura del periodo.</p>
+              <ul class="lista-candidatas" data-lista="candidatas"></ul>
+            </section>
+          </div>
+
+          <!-- CA181: sin datos en el periodo -->
+          <p class="mensaje" data-mensaje="sin-datos" hidden>No hay datos de uso en este periodo. Prueba con otro periodo o incluye los datos de ejemplo.</p>
+        </div>
+
+        <!-- 10.4 · Exportar reporte (HU-0048) -->
+        <dialog class="dialogo-exportar" id="dialogo-exportar" aria-labelledby="titulo-exportar" aria-describedby="texto-exportar">
+          <h2 id="titulo-exportar"><span class="icono material-symbols-rounded" aria-hidden="true">download</span> Exportar reporte</h2>
+          <p id="texto-exportar">Incluye los tres reportes con el periodo y el edificio elegidos, la fecha de generación y la institución.</p>
+          <form class="formulario" method="dialog" data-formulario="exportar">
+            <div class="campo">
+              <label class="campo-etiqueta" for="exportar-periodo">Periodo</label>
+              <div class="campo-control">
+                <span class="icono material-symbols-rounded" aria-hidden="true">calendar_month</span>
+                <select id="exportar-periodo" name="periodo">
+                  <option value="7">Últimos 7 días</option>
+                  <option value="30">Últimos 30 días</option>
+                  <option value="182">Semestre (182 días)</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="opciones">
+              <legend class="campo-etiqueta">Formato</legend>
+              <label class="opcion">
+                <input type="radio" name="formato" value="pdf" checked>
+                <span class="icono material-symbols-rounded" aria-hidden="true">picture_as_pdf</span>
+                <span class="opcion-texto"><span class="opcion-titulo">PDF</span> <span class="opcion-detalle">Para presentar o imprimir</span></span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="formato" value="csv">
+                <span class="icono material-symbols-rounded" aria-hidden="true">table_view</span>
+                <span class="opcion-texto"><span class="opcion-titulo">CSV</span> <span class="opcion-detalle">Para analizar en una hoja de cálculo</span></span>
+              </label>
+            </fieldset>
+            <p class="error-formulario" data-mensaje="exportar-sin-datos" role="alert" hidden>No hay datos en ese periodo, así que no se generó ningún archivo. Elige otro periodo o incluye los datos de ejemplo.</p>
+            <div class="acciones">
+              <button class="boton boton-principal" type="submit" value="descargar"><span class="icono material-symbols-rounded" aria-hidden="true">download</span> Descargar reporte</button>
+              <button class="boton boton-secundario" type="submit" value="cancelar">Cancelar</button>
+            </div>
+          </form>
+        </dialog>
       </section>
 
       <!-- ============ puntos · 9.2, 9.3 y 9.4 ============ -->
@@ -357,6 +538,15 @@
         </dialog>
       </section>
 
+      <!-- Cierre por inactividad (js/administrador/servicios/inactividad.js): aparece 1 minuto antes de cerrar la sesión -->
+      <dialog class="confirmar" id="dialogo-inactividad" aria-labelledby="titulo-inactividad" aria-describedby="texto-inactividad">
+        <span class="icono material-symbols-rounded" aria-hidden="true">timer</span>
+        <h2 id="titulo-inactividad">¿Sigues ahí?</h2>
+        <p id="texto-inactividad">Por seguridad, tu sesión se cerrará en <strong><span data-dato="segundos-inactividad">60</span> s</strong> porque no hubo actividad en los últimos 30 minutos.</p>
+        <form method="dialog" class="acciones">
+          <button class="boton boton-principal" type="submit" value="seguir" autofocus>Seguir conectado</button>
+        </form>
+      </dialog>
     </main>
   </div>
 
@@ -369,6 +559,15 @@
       <td data-dato="bateria"></td>
       <td><span class="estado"><span class="icono material-symbols-rounded" aria-hidden="true" data-dato="estado-icono"></span> <span data-dato="estado"></span></span></td>
       <td><a class="enlace-tabla" href="#puntos" data-dato-aria-label="Editar">Editar</a></td>
+    </tr>
+  </template>
+
+  <template data-plantilla="fila-barra">
+    <tr>
+      <th scope="row" data-dato="nombre"></th>
+      <td class="celda-barra"><span class="barra"><span class="barra-relleno"></span></span></td>
+      <td data-dato="valor"></td>
+      <td data-dato="tasa"></td>
     </tr>
   </template>
 

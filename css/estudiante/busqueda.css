@@ -270,3 +270,26 @@
 .sede-actual .enlace-secundario {
   margin-left: auto;
 }
+
+/* Aviso de modo invitado (solo celular, encima del campus) */
+.aviso-invitado {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--espacio-1) var(--espacio-3);
+  margin-bottom: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-l);
+  background: var(--color-superficie);
+  color: var(--color-texto-superficie);
+}
+
+.aviso-invitado p {
+  margin: 0;
+}
+
+.aviso-invitado .enlace-secundario {
+  grid-column: 2;
+  justify-content: flex-start;
+  padding: 0;
+}

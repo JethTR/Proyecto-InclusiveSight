@@ -1,0 +1,178 @@
+/* Vista reportes (10.1 a 10.4): pestañas, periodo, indicadores, gráfico de barras, rankings, zonas y exportación.
+   Usa los indicadores, tablas y chips de panel.css. En celular todo va en una columna. */
+
+.reportes-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.reportes-herramientas .filtros {
+  margin: 0;
+}
+
+.boton-exportar {
+  width: auto;
+  margin-left: auto;
+}
+
+.reportes-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3) var(--espacio-6);
+}
+
+.campo-en-linea {
+  min-width: 220px;
+}
+
+.reportes-opciones .casilla input {
+  accent-color: var(--color-acento);
+}
+
+.reporte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.reporte[hidden] {
+  display: none;
+}
+
+.reportes-columnas {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+@media (min-width: 1100px) {
+  .reportes-columnas {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ===== Gráfico de barras (Rutas por día, semana o mes) ===== */
+.grafico-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espacio-2);
+  height: 200px;
+  padding-top: var(--espacio-5);
+  overflow-x: auto;
+}
+
+.columna-grafico {
+  display: flex;
+  flex: 1 0 28px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+  min-width: 28px;
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.columna-grafico .barra-vertical {
+  width: 100%;
+  max-width: 40px;
+  min-height: 2px;
+  border-radius: 6px 6px 0 0;
+  background: var(--color-fondo);
+}
+
+.columna-grafico .etiqueta {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tabla-alternativa summary {
+  min-height: var(--tactil);
+  padding: var(--espacio-3) 0;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ===== Tablas con barra (modos, destinos, rutas) ===== */
+.tabla-barras th[scope="row"] {
+  font-weight: 700;
+  text-align: left;
+}
+
+.celda-barra {
+  width: 40%;
+  min-width: 80px;
+}
+
+.barra {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--color-suave);
+}
+
+.barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-fondo);
+}
+
+.tabla-barras td:not(.celda-barra) {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ===== Zonas ===== */
+.estado[data-estado="revisar"] {
+  background: var(--color-acento);
+  color: var(--color-texto-superficie);
+}
+
+.estado[data-estado="sin-cobertura"] {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.lista-candidatas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding-left: var(--espacio-5);
+}
+
+/* ===== 10.4 · Exportar ===== */
+.dialogo-exportar {
+  max-width: 460px;
+}
+
+.dialogo-exportar h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-size: var(--texto-2xl);
+}
+
+.dialogo-exportar .campo-control .icono {
+  margin-left: var(--espacio-3);
+}
+
+.dialogo-exportar .opcion > .icono {
+  font-size: 28px;
+}
+
+/* Pestañas: cada una en una línea; si no caben (celular), pasan a la fila de abajo */
+.reportes-herramientas .pestanas ul {
+  flex-wrap: wrap;
+}
+
+.reportes-herramientas .pestana {
+  white-space: nowrap;
+}

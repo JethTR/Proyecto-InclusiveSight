@@ -1,6 +1,6 @@
 # InclusiveSight · Aplicación del estudiante y visitante
 
-Rutas guiadas por voz y vibración dentro del campus, para estudiantes ciegos o con baja visión. Tiene dos modos: **registrado** (con cuenta, puede usar todo) y **visitante** (sin cuenta). El visitante ve Mis rutas, Avisos y Cuenta, pero al abrirlas el router muestra la vista `sin-cuenta`: un aviso que explica para qué sirve la cuenta, con «Crear cuenta» e «Iniciar sesión». Después de entrar, `auth.html?volver=<sección>` lo devuelve a esa sección. El resto de lo que depende de una cuenta (por ejemplo, «Guardar en favoritos») no aparece.
+Rutas guiadas por voz y vibración dentro del campus, para estudiantes ciegos o con baja visión. Tiene dos modos: **registrado** (con cuenta, puede usar todo) y **visitante** (sin cuenta). En el celular, el inicio muestra un aviso «Estás como invitado» con el enlace para iniciar sesión o crear cuenta (en escritorio lo dice el menú lateral). El visitante ve Mis rutas, Avisos y Cuenta, pero al abrirlas el router muestra la vista `sin-cuenta`: un aviso que explica para qué sirve la cuenta, con «Crear cuenta» e «Iniciar sesión». Después de entrar, `auth.html?volver=<sección>` lo devuelve a esa sección. El resto de lo que depende de una cuenta (por ejemplo, «Guardar en favoritos») no aparece.
 
 ### Servicios del estudiante (`servicios/`)
 
@@ -14,6 +14,7 @@ Rutas guiadas por voz y vibración dentro del campus, para estudiantes ciegos o 
 | `rutas-guardadas.js` | Favoritos y recientes (últimas 10; el visitante las guarda solo en el dispositivo) |
 | `recordatorios.js` | Recordatorios de ruta y aviso a la hora calculada |
 | `contacto-emergencia.js` | Contacto de emergencia |
+| `registro-uso.js` | Anota de forma anónima rutas iniciadas y completadas, ayudas, desvíos y pérdidas de señal para los reportes del panel (`js/compartido/servicios/uso.js`) |
 | `datos-usuario.js` | Guarda cada dato a nombre del usuario, o solo en el dispositivo si es visitante |
 
 ## Dónde está cada archivo

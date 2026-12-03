@@ -28,7 +28,7 @@ Sigue la estructura que pide el handbook:
 │   ├── main.js           ← JavaScript principal de la portada
 │   ├── compartido/       ← lo que usan la app y el panel
 │   │   ├── componentes/  ← diálogos, campos, interruptores, plantillas, cuenta regresiva
-│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, almacenamiento, anuncios para lector de pantalla
+│   │   ├── servicios/    ← cuenta simulada, campus elegido y sus datos, registro anónimo de uso, almacenamiento, anuncios
 │   │   ├── mapa/         ← GeoJSON: validación, grafo de caminos, algoritmo A* y dibujo en SVG
 │   │   └── nucleo/       ← router.js
 │   ├── estudiante/       ← app.js (arranque) + servicios/ + funciones/<función>/

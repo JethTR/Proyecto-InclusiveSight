@@ -53,6 +53,14 @@
   color: var(--color-texto-superficie);
 }
 
+/* Cerrar sesión en celular (en escritorio está en el menú lateral) */
+.boton-salir {
+  width: auto;
+  min-height: var(--tactil);
+  padding: 0 var(--espacio-4);
+  font-size: var(--texto-m);
+}
+
 .panel-usuario {
   display: inline-flex;
   align-items: center;

@@ -2,7 +2,7 @@
 
 Panel web para que la oficina de inclusión cargue el **mapa del campus (GeoJSON)** y gestione los **puntos de referencia**. Todo lo que se guarda aquí lo usa la app del estudiante: búsqueda, distancias, rutas calculadas con **A\***, alertas de escaleras y mensajes de voz de los puntos.
 
-**Estado:** acceso institucional, Resumen, Puntos de referencia y Mapa del campus. Pendiente: zonas de riesgo, cierres temporalesy reportes.
+**Estado:** acceso institucional, Resumen, Puntos de referencia, Mapa del campus y Reportes. Pendiente: zonas de riesgo y cierres temporales (HU-0043 y HU-0044).
 
 ## Cómo entrar
 
@@ -16,26 +16,54 @@ Está en `js/administrador/funciones/acceso/acceso.js`. Se borrara cuando exista
 
 Tras 3 intentos fallidos el acceso se bloquea 15 minutos y el aviso muestra una cuenta regresiva; al terminar se puede volver a intentar.
 
+## Sesión del panel
+
+- **Cerrar sesión:** en escritorio, en el menú lateral; en celular, en la barra de arriba (junto a Alertas).
+- **Cierre por inactividad:** tras 30 minutos sin tocar, hacer clic, escribir ni desplazar la pantalla, la sesión se cierra y el acceso muestra «Tu sesión se cerró tras 30 minutos sin actividad». Un minuto antes aparece «¿Sigues ahí?» con «Seguir conectado». La hora de la última actividad se guarda en el navegador: cuenta aunque se cierre la pestaña y vale para todas las pestañas del panel. Está en `js/administrador/servicios/inactividad.js` (`MINUTOS_INACTIVIDAD`). Sin servidor es un control del navegador; con backend lo haría el servidor. La app del estudiante no se cierra por inactividad, para no cortar una ruta guiada.
+
 ## Dónde está cada archivo
 
 ```
 pages/administrador/
 ├── index.html               ← Acceso institucional
-└── panel.html               ← esqueleto + vistas resumen, puntos y mapa
+└── panel.html               ← esqueleto + vistas resumen, puntos, mapa y reportes
 
 css/administrador/
 ├── panel.css                ← estilos que usan varias funciones del panel (tablas, indicadores, estados)
-└── acceso, resumen, puntos y mapa (.css)
+└── acceso, resumen, puntos, mapa y reportes (.css)
 
 js/administrador/
 ├── app.js                   ← sesión del panel, alertas y router (js/compartido/nucleo/router.js)
-├── servicios/estado-puntos.js  ← estado de un punto (activo, inactivo, batería baja)
+├── servicios/
+│   ├── estado-puntos.js     ← estado de un punto (activo, inactivo, batería baja)
+│   ├── datos-ejemplo.js     ← datos de ejemplo para los reportes
+│   ├── inactividad.js       ← cierre de sesión tras 30 minutos sin actividad
+│   └── pdf.js               ← genera el PDF de los reportes (sin bibliotecas externas)
 └── funciones/
     ├── acceso/              ← acceso.js
     ├── resumen/             ← resumen.js
     ├── puntos/              ← puntos.js
-    └── mapa/                ← mapa.js
+    ├── mapa/                ← mapa.js
+    └── reportes/            ← reportes.js (10.1 a 10.4)
 ```
+
+## Reportes
+
+Panel → Reportes (HU-0045 a HU-0048), igual que las pantallas 10.1 a 10.4 del mockup:
+
+| Pestaña (hash) | Qué muestra |
+|---|---|
+| Uso (`#reportes`) | Rutas completadas (y cuántas llegaron sin pedir ayuda), estudiantes activos, ayudas pedidas frente al periodo anterior, tiempo medio por ruta, rutas por día, semana o mes, y modo de guía elegido |
+| Más usados (`#reportes/mas-usados`) | Top 10 de destinos y de rutas (punto de partida → destino), con recorridos y tasa de llegada |
+| Zonas problemáticas (`#reportes/zonas`) | Mapa con la zona de más incidencias, tabla de zonas con desvíos, ayudas y pérdidas de señal (estado Revisar, Sin cobertura o Normal) y candidatas para nuevos puntos |
+
+- **Filtros:** periodo (7 días, 30 días o semestre), edificio y la casilla «Incluir datos de ejemplo». Valen para las tres pestañas y para la exportación.
+- **Exportar:** PDF (para presentar o imprimir) o CSV con punto y coma (para Excel en español). Incluye el periodo, los filtros, la fecha de generación, la institución y el campus. Si el periodo no tiene datos, lo avisa y no descarga nada.
+- **Accesibilidad:** el gráfico de barras tiene la misma información en una tabla («Ver estos datos en una tabla») y los rankings son tablas.
+- **De dónde salen los datos:** la app del estudiante anota cada ruta iniciada y completada, cada pedido de ayuda, cada desvío («Buscar otra ruta») y cada vez que no detectó un punto de referencia (`js/compartido/servicios/uso.js`). Son anónimos: solo un identificador al azar para contar estudiantes distintos. Se guardan por campus en el `localStorage` (`inclusivesight:uso:<campus>`), así que el panel ve lo que se usó **en ese mismo navegador**. Con backend se enviarían al servidor y el panel vería el uso de todos.
+- **Datos de ejemplo:** para que los reportes tengan cifras en el sitio publicado, `datos-ejemplo.js` genera seis meses de uso a partir del mapa del campus. Son siempre los mismos para un campus y un día, el panel los indica y la exportación dice si los incluye. Desmarca la casilla para ver solo el uso real.
+- **Candidatas para nuevos puntos:** pisos que tienen destinos pero ningún punto de referencia activo, y zonas «Sin cobertura» del periodo.
+
 ## Formato del mapa (GeoJSON)
 
 Un `FeatureCollection` con coordenadas `[longitud, latitud]` (WGS84). Cada elemento dice qué es en `properties.tipo`:

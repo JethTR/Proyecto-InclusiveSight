@@ -173,6 +173,13 @@
         <div class="contenido">
           <div class="columnas">
             <div class="columna">
+              <!-- Modo invitado en celular (CA003). En escritorio lo dice el menú lateral («Invitado · Sin cuenta») -->
+              <section class="aviso-invitado" aria-labelledby="titulo-aviso-invitado" data-solo-invitado data-dispositivo="movil">
+                <span class="icono material-symbols-rounded" aria-hidden="true">person</span>
+                <p><strong id="titulo-aviso-invitado">Estás como invitado.</strong> Crear una cuenta es opcional: sirve para guardar favoritos, ver tu historial y recibir avisos.</p>
+                <a class="enlace-secundario" href="auth.html#iniciar-sesion">Iniciar sesión o crear cuenta</a>
+              </section>
+
               <!-- Campus elegido: los destinos y el mapa son los de este campus -->
               <p class="sede-actual"><span class="icono material-symbols-rounded" aria-hidden="true">location_city</span> <span><span class="visualmente-oculto">Campus: </span><strong data-dato="sede-nombre">Campus</strong></span> <a class="enlace-secundario" href="#campus">Cambiar campus</a></p>
 
