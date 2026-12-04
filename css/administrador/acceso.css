@@ -2,6 +2,8 @@
 
 .acceso-panel {
   display: grid;
+  /* minmax(0, 1fr): la columna no crece con el ancho natural de los campos (en celular no se sale) */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-8);
   align-items: center;
   max-width: 1120px;
@@ -72,6 +74,6 @@
 
 @media (min-width: 900px) {
   .acceso-panel {
-    grid-template-columns: 1fr 520px;
+    grid-template-columns: minmax(0, 1fr) 520px;
   }
 }

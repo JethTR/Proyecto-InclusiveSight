@@ -40,7 +40,6 @@ Sigue la estructura que pide el handbook:
     ├── README.md         ← copia de este documento (el handbook pide el README dentro de docs/)
     ├── estudiante.md     ← detalle de la app del estudiante y del visitante
     ├── administrador.md  ← detalle del panel, formato del mapa GeoJSON y cálculo de rutas
-    └── prompt_*.md       ← contexto del proyecto, épicas e historias de usuario
 ```
 
 Dentro de cada carpeta principal, los archivos se agrupan por aplicación y por función: la búsqueda tiene `css/estudiante/busqueda.css` y `js/estudiante/funciones/busqueda/busqueda.js`. Lo que usan dos o más funciones va en `js/compartido/`, y una función nunca importa archivos de otra.

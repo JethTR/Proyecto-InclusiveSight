@@ -137,3 +137,21 @@
   display: block;
   font-weight: 400;
 }
+
+/* Confirmación al guardar 7.2 y 7.3: tarjeta blanca con ícono de check, encima de «Guardar» */
+.mensaje-guardado {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-l);
+  font-weight: 700;
+}
+
+.mensaje-guardado[hidden] {
+  display: none;
+}
+
+.mensaje-guardado .icono {
+  flex: none;
+}

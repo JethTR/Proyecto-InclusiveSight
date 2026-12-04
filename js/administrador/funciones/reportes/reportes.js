@@ -251,13 +251,18 @@ function pintarMasUsados(r) {
 function pintarZonas(r) {
   const filas = r.zonas.slice(0, 15).map((z) => {
     const tr = document.createElement('tr');
-    const celdas = [`${z.zona.nombre} · ${z.zona.edificio}, piso ${z.zona.piso}`, z.desvios, z.ayudas, z.sinSenal];
-    for (const texto of celdas) {
+    tr.setAttribute('role', 'row');
+    // data-etiqueta: nombre de la columna que se ve junto a la cifra cuando la fila se apila (celular)
+    const celdas = [[`${z.zona.nombre} · ${z.zona.edificio}, piso ${z.zona.piso}`, ''], [z.desvios, 'Desvíos'], [z.ayudas, 'Ayudas'], [z.sinSenal, 'Sin señal']];
+    for (const [texto, etiqueta] of celdas) {
       const td = document.createElement('td');
+      td.setAttribute('role', 'cell');
+      if (etiqueta) td.dataset.etiqueta = etiqueta;
       td.textContent = String(texto);
       tr.append(td);
     }
     const td = document.createElement('td');
+    td.setAttribute('role', 'cell');
     const info = ESTADOS_ZONA[z.estado];
     td.innerHTML = `<span class="estado" data-estado="${z.estado}"><span class="icono material-symbols-rounded" aria-hidden="true">${info.icono}</span> ${info.texto}</span>`;
     tr.append(td);

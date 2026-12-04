@@ -411,6 +411,8 @@
                 <span class="opcion-texto"><span class="opcion-titulo">Solo voz</span> <span class="opcion-detalle">Sin vibración ni alarma (las alertas de peligro siempre avisan)</span></span>
               </label>
             </fieldset>
+            <!-- Confirmación visible al guardar (el lector de pantalla la oye por la región de anuncios) -->
+            <p class="mensaje mensaje-guardado" data-mensaje="guardado" hidden><span class="icono material-symbols-rounded" aria-hidden="true">check</span> <span data-dato="guardado"></span></p>
             <button class="boton boton-principal" type="submit">Guardar</button>
           </form>
         </div>
@@ -488,6 +490,8 @@
             <button class="boton boton-secundario" type="button" data-accion="probar-vibracion"><span class="icono material-symbols-rounded" aria-hidden="true">notifications_active</span> Probar aviso</button>
             <!-- Resultado de la prueba: dice qué patrón vibró o sonó, o por qué el dispositivo no puede vibrar -->
             <p class="prueba" data-mensaje="prueba-vibracion" role="status" hidden><span class="icono material-symbols-rounded" aria-hidden="true">notifications_active</span> <span data-dato="prueba-vibracion"></span></p>
+            <!-- Confirmación visible al guardar (el lector de pantalla la oye por la región de anuncios) -->
+            <p class="mensaje mensaje-guardado" data-mensaje="guardado" hidden><span class="icono material-symbols-rounded" aria-hidden="true">check</span> <span data-dato="guardado"></span></p>
             <button class="boton boton-principal" type="submit">Guardar</button>
           </form>
         </div>
@@ -527,6 +531,8 @@
             <button class="boton boton-secundario" type="button" data-accion="escuchar-ejemplo"><span class="icono material-symbols-rounded" aria-hidden="true">volume_up</span> Escuchar ejemplo</button>
             <!-- Resultado de la prueba: qué frase se está leyendo o por qué no se puede leer -->
             <p class="prueba" data-mensaje="prueba-voz" role="status" hidden><span class="icono material-symbols-rounded" aria-hidden="true">volume_up</span> <span data-dato="prueba-voz"></span></p>
+            <!-- Confirmación visible al guardar (el lector de pantalla la oye por la región de anuncios) -->
+            <p class="mensaje mensaje-guardado" data-mensaje="guardado" hidden><span class="icono material-symbols-rounded" aria-hidden="true">check</span> <span data-dato="guardado"></span></p>
             <button class="boton boton-principal" type="submit">Guardar</button>
           </form>
         </div>

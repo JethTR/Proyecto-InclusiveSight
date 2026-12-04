@@ -77,12 +77,14 @@ function mostrarAjustes() {
 }
 
 function mostrarModoGuia() {
+  ocultarGuardado($('[data-formulario="modo-guia"]'));
   marcarRadio($('[data-formulario="modo-guia"]'), 'modo', leerPreferencias().modo);
 }
 
 function mostrarIntensidad() {
   const p = leerPreferencias();
   const formulario = $('[data-formulario="intensidad"]');
+  ocultarGuardado(formulario);
   marcarRadio(formulario, 'aviso', avisoElegido(p));
   marcarRadio(formulario, 'tono', p.tono);
   marcarRadio(formulario, 'pulso', p.pulso);
@@ -103,6 +105,7 @@ function actualizarAviso() {
 
 function mostrarInstrucciones() {
   const p = leerPreferencias();
+  ocultarGuardado($('[data-formulario="instrucciones"]'));
   marcarRadio($('[data-formulario="instrucciones"]'), 'detalle', p.detalle);
   ponerNivel($('#nivel-velocidad'), p.velocidadVoz);
   ocultarPrueba('prueba-voz');
@@ -110,14 +113,31 @@ function mostrarInstrucciones() {
 
 /* ===== Guardar ===== */
 
-function confirmar() {
-  anunciar('Ajustes guardados.');
+/**
+ * Muestra en pantalla qué se guardó (encima de «Guardar») y lo anuncia al lector de pantalla.
+ * Sin formulario (campus sin cambios) solo se anuncia.
+ */
+function confirmar(formulario, detalle = '') {
+  const texto = detalle ? `Ajustes guardados: ${detalle}.` : 'Ajustes guardados.';
+  const mensaje = formulario?.querySelector('[data-mensaje="guardado"]');
+  if (mensaje) {
+    llenar(mensaje, { guardado: texto });
+    mensaje.hidden = false;
+  }
+  anunciar(texto);
+}
+
+/** Al cambiar algo después de guardar, el mensaje ya no corresponde: se oculta hasta volver a guardar. */
+function ocultarGuardado(formulario) {
+  const mensaje = formulario?.querySelector('[data-mensaje="guardado"]');
+  if (mensaje) mensaje.hidden = true;
 }
 
 function guardarModoGuia(evento) {
   evento.preventDefault();
-  guardarPreferencias({ modo: radioElegido(evento.currentTarget, 'modo') });
-  confirmar();
+  const modo = radioElegido(evento.currentTarget, 'modo');
+  guardarPreferencias({ modo });
+  confirmar(evento.currentTarget, NOMBRES.modo[modo].toLowerCase());
 }
 
 function guardarIntensidad(evento) {
@@ -128,7 +148,7 @@ function guardarIntensidad(evento) {
     pulso: radioElegido(evento.currentTarget, 'pulso'),
     intensidad: Number($('#nivel-intensidad').value),
   });
-  confirmar();
+  confirmar(evento.currentTarget, resumenAviso(leerPreferencias()).toLowerCase());
 }
 
 function guardarInstrucciones(evento) {
@@ -137,7 +157,8 @@ function guardarInstrucciones(evento) {
     detalle: radioElegido(evento.currentTarget, 'detalle'),
     velocidadVoz: Number($('#nivel-velocidad').value),
   });
-  confirmar();
+  const p = leerPreferencias();
+  confirmar(evento.currentTarget, `${NOMBRES.detalle[p.detalle].toLowerCase()} · velocidad ${NOMBRES.velocidad(p.velocidadVoz).toLowerCase()} (${multiplicador(p.velocidadVoz)})`);
 }
 
 /* ===== Pruebas ===== */
@@ -251,6 +272,13 @@ export function iniciar() {
   $('[data-formulario="instrucciones"]').addEventListener('submit', guardarInstrucciones);
   $('[data-formulario="campus"]').addEventListener('submit', guardarCampus);
 
+  // Cualquier cambio después de guardar oculta la confirmación (aún no está guardado)
+  for (const nombre of ['modo-guia', 'intensidad', 'instrucciones']) {
+    const formulario = $(`[data-formulario="${nombre}"]`);
+    formulario.addEventListener('input', () => ocultarGuardado(formulario));
+    formulario.addEventListener('change', () => ocultarGuardado(formulario));
+  }
+
   // Al elegir otra forma de aviso, otro tono o tipo de pulso se prueba al instante
   $('[data-formulario="intensidad"]').addEventListener('change', (evento) => {
     if (evento.target.name === 'aviso') actualizarAviso();
@@ -264,6 +292,7 @@ export function iniciar() {
       const control = document.getElementById(boton.getAttribute('aria-controls'));
       const paso = (Number(control.step) || 1) * (boton.dataset.accion === 'subir' ? 1 : -1);
       ponerNivel(control, Number(control.value) + paso);
+      ocultarGuardado(control.form);
       anunciar(control.getAttribute('aria-valuetext'));
       if (control.id === 'nivel-intensidad') probarVibracion();
       return;

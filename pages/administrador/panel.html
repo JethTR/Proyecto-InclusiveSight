@@ -194,10 +194,12 @@
               </section>
               <section class="tarjeta" aria-labelledby="titulo-modos">
                 <h2 class="tarjeta-titulo" id="titulo-modos"><span class="icono material-symbols-rounded" aria-hidden="true">record_voice_over</span> Modo de guía elegido</h2>
-                <table class="tabla tabla-barras">
-                  <thead><tr><th scope="col">Modo</th><th scope="col"><span class="visualmente-oculto">Proporción</span></th><th scope="col">Rutas</th></tr></thead>
-                  <tbody data-lista="modos"></tbody>
-                </table>
+                <div class="tabla-contenedor">
+                  <table class="tabla tabla-barras">
+                    <thead><tr><th scope="col">Modo</th><th scope="col"><span class="visualmente-oculto">Proporción</span></th><th scope="col">Rutas</th></tr></thead>
+                    <tbody data-lista="modos"></tbody>
+                  </table>
+                </div>
               </section>
             </div>
           </div>
@@ -240,9 +242,10 @@
               <section class="tarjeta" aria-labelledby="titulo-resumen-zonas">
                 <h2 class="tarjeta-titulo" id="titulo-resumen-zonas"><span class="icono material-symbols-rounded" aria-hidden="true">table_chart</span> Resumen por zona</h2>
                 <div class="tabla-contenedor">
-                  <table class="tabla">
-                    <thead><tr><th scope="col">Zona</th><th scope="col">Desvíos</th><th scope="col">Ayudas</th><th scope="col">Sin señal</th><th scope="col">Estado</th></tr></thead>
-                    <tbody data-lista="zonas"></tbody>
+                  <!-- En celular cada fila se apila como una ficha; los roles mantienen la tabla para el lector de pantalla -->
+                  <table class="tabla tabla-apilada" role="table">
+                    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Zona</th><th scope="col" role="columnheader">Desvíos</th><th scope="col" role="columnheader">Ayudas</th><th scope="col" role="columnheader">Sin señal</th><th scope="col" role="columnheader">Estado</th></tr></thead>
+                    <tbody role="rowgroup" data-lista="zonas"></tbody>
                   </table>
                 </div>
                 <p class="nota">«Sin cobertura»: la app no detectó el punto de referencia; conviene revisar ese punto o instalar uno nuevo. «Revisar»: muchos desvíos o ayudas.</p>
