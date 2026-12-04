@@ -530,7 +530,7 @@
         "referencia": "Entrada A",
         "mensaje": "",
         "activo": true,
-        "bateria": 88
+        "bateria": 18
       },
       "geometry": {
         "type": "Point",
@@ -592,8 +592,7 @@
         "piso": 1,
         "referencia": "Biblioteca",
         "mensaje": "",
-        "activo": true,
-        "bateria": 18
+        "activo": true
       },
       "geometry": {
         "type": "Point",
@@ -655,8 +654,7 @@
         "piso": 1,
         "referencia": "Laboratorio C-101",
         "mensaje": "",
-        "activo": true,
-        "bateria": 67
+        "activo": true
       },
       "geometry": {
         "type": "Point",

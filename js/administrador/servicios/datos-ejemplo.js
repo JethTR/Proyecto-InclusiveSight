@@ -7,6 +7,7 @@
 
 import { elementos } from '../../compartido/mapa/geojson.js';
 import { zonaDePunto } from '../../compartido/servicios/uso.js';
+import { bateriaDe } from './estado-puntos.js';
 
 const DIAS = 182;                      // un semestre hacia atrás
 const POR_DIA_SEMANA = [0.15, 1, 1.1, 1.05, 0.95, 0.8, 0.35]; // domingo a sábado
@@ -65,7 +66,7 @@ export function eventosDeEjemplo(campus, hoy = new Date()) {
   const zonas = puntos.map((p) => zonaDePunto(mapa, p));
   const sinCobertura = zonaDePunto(mapa, [...puntos].sort((a, b) =>
     (a.properties.activo === false ? -1 : 0) - (b.properties.activo === false ? -1 : 0)
-    || (a.properties.bateria ?? 100) - (b.properties.bateria ?? 100))[0]);
+    || (bateriaDe(a) ?? 100) - (bateriaDe(b) ?? 100))[0]);
   // La zona con más desvíos y ayudas es otra (si el campus tiene más de un punto)
   const otras = zonas.filter((z) => z.id !== sinCobertura.id);
   const problematica = (otras.length ? otras : zonas)[Math.floor(azar() * (otras.length || zonas.length))];

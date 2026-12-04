@@ -8,6 +8,20 @@ Sistema de orientación por voz y vibración para que estudiantes universitarios
 | Repositorio | https://github.com/JethTR/Proyecto-InclusiveSight |
 | Mockups y prototipo en Figma | https://www.figma.com/design/mAMd9yocUOIolmdB7gkmNK |
 
+## Qué es la entrega
+
+El handbook del curso (capítulo V) pide una **Landing Page funcional** hecha con **HTML, CSS y JavaScript**, **responsive** (un solo código para celular, tablet y escritorio), **accesible**, publicada en **GitHub Pages** y que evidencie **30 Historias de Usuario core**. Las pruebas de aceptación y la validación con usuarios se hacen sobre la versión publicada.
+
+En este proyecto la Landing Page es el sitio completo que se publica en GitHub Pages:
+
+```
+index.html (portada de la startup, en la raíz)
+ ├── «Probar la app»      → pages/estudiante/      app del estudiante y del visitante
+ └── «Panel de control»   → pages/administrador/   panel del coordinador del campus
+```
+
+Todo funciona en el navegador, sin servidor: las cuentas, favoritos y ajustes se guardan en el `localStorage` del navegador, y el mapa sale de `assets/datos/`. Así el sitio publicado en GitHub Pages es la versión completa que se evalúa.
+
 ## Estructura del repositorio
 
 Sigue la estructura que pide el handbook (página 10): solo las carpetas principales `assets/`, `css/`, `js/`, `pages/` y `docs/`, más `index.html`, `favicon.ico` y `.gitignore` en la raíz. Todos los recursos están en el repositorio, salvo las fuentes, que se cargan desde Google Fonts.
@@ -41,11 +55,23 @@ Sigue la estructura que pide el handbook (página 10): solo las carpetas princip
     ├── README.md         ← este documento: descripción, instrucciones y créditos
     ├── estudiante.md     ← detalle de la app del estudiante y del visitante
     ├── administrador.md  ← detalle del panel, formato del mapa GeoJSON y cálculo de rutas
+    └── prompt_*.md       ← contexto del proyecto, épicas e historias de usuario
 ```
 
 Dentro de cada carpeta principal, los archivos se agrupan por aplicación y por función: la búsqueda tiene `css/estudiante/busqueda.css` y `js/estudiante/funciones/busqueda/busqueda.js`. Lo que usan dos o más funciones va en `js/compartido/`, y una función nunca importa archivos de otra.
 
 No se usan `assets/fonts/` ni `assets/videos/`: las fuentes (Atkinson Hyperlegible y Material Symbols) vienen de Google Fonts y el sitio no tiene videos.
+
+## Cumplimiento del capítulo V del handbook
+
+| Punto | Qué pide | Dónde está |
+|---|---|---|
+| 5.1 Landing Page web (Desktop) | Desarrollada desde el diseño Web/Desktop de Figma, con las 30 HU core | `index.html` + `pages/estudiante/` + `pages/administrador/` (pantallas W0–W6 y 9.x del Figma) |
+| 5.2 Responsive | El mismo HTML, CSS y JS se adapta a Desktop, Tablet y Mobile; nada desaparece al cambiar de dispositivo | Media queries en `css/styles.css` y en el CSS de cada función. La ruta guiada se puede iniciar en cualquier tamaño de pantalla |
+| 5.3 Interacciones | JavaScript con función real: validación de formularios, mensajes y estados, filtros, confirmaciones, retroalimentación | `js/estudiante/funciones/` y `js/administrador/funciones/` |
+| 5.4 Accesibilidad | Implementada y verificable: contraste, jerarquía, textos alternativos, etiquetas, teclado, elementos identificables | Enlaces de salto, `aria-live`, foco gestionado, etiquetas en todos los campos, tipografía Atkinson Hyperlegible, voz y vibración |
+| 5.5 Repositorio | Estructura organizada con HTML, CSS, JS e imágenes | Ver «Estructura del repositorio» |
+| 5.6 Despliegue | URL pública en GitHub Pages que corresponda con el repositorio | Rama `main`, carpeta `/ (root)` |
 
 ## Historias de usuario implementadas
 
@@ -97,6 +123,30 @@ No se usan `assets/fonts/` ni `assets/videos/`: las fuentes (Atkinson Hyperlegib
 
 Para probar las funciones de cuenta, crea una cuenta en la app. El panel tiene una cuenta de prueba documentada en [`administrador.md`](administrador.md).
 
+## Cómo correrlo en local
+
+El JavaScript usa módulos ES, que no funcionan abriendo los archivos con doble clic (`file://`). Hay que usar un servidor local desde la raíz del repositorio, por ejemplo con Python:
+
+```bash
+python -m http.server 8000
+```
+
+Luego abre `http://localhost:8000/`. También sirve la extensión Live Server de VS Code.
+
+Para probar en el celular sin publicar, conecta el celular a la misma red Wi‑Fi y abre `http://<IP de tu PC>:8000/`.
+
+## Publicación
+
+GitHub Pages, desde la rama `main` y la carpeta `/ (root)`: *Settings → Pages → Deploy from branch*. La portada (`index.html`) está en la raíz para que abra en la URL pública. Todas las rutas son relativas y respetan mayúsculas y minúsculas.
+
+Comprobar después de publicar, en Desktop y en celular: la portada, la app (buscar, destino, ruta guiada, ajustes) y el panel.
+
+## Backend: extra, fuera del repositorio
+
+El handbook **no pide backend**: pide HTML, CSS y JavaScript publicados en GitHub Pages, y las pruebas se hacen sobre esa versión. GitHub Pages solo entrega archivos y no ejecuta servidores. Además, el repositorio solo admite las carpetas principales de arriba.
+
+Por eso el backend opcional (API en Node.js sin frameworks, base de datos SQLite, cuentas con contraseñas cifradas, mapas por versiones, puntos de referencia, rutas con A* y avisos en tiempo real) vive en una carpeta aparte, `inclusivesight-servidor`, junto al repositorio. El sitio publicado no lo usa.
+
 ## Limitaciones del navegador
 
 - **Vibración:** solo en Android con Chrome. El iPhone y las computadoras no vibran desde una página web; en ellos la app avisa con una **alarma sonora** configurable (Ajustes → Vibración y alarma: tono, duración y volumen).
@@ -128,6 +178,8 @@ Para probar las funciones de cuenta, crea una cuenta en la app. El panel tiene u
 |---|---|
 | [`estudiante.md`](estudiante.md) | App del estudiante y del visitante: vistas, servicios, modo invitado y registrado, accesibilidad |
 | [`administrador.md`](administrador.md) | Panel del coordinador: acceso, vistas, formato del mapa GeoJSON y cálculo de rutas con A* |
+| [`prompt_contexto_InclusiveSight.md`](prompt_contexto_InclusiveSight.md) | Contexto del proyecto: decisiones, épicas e historias de usuario |
+| [`prompt_claude_code_inclusivesight_v2.md`](prompt_claude_code_inclusivesight_v2.md) | Instrucciones originales para construir la aplicación |
 
 ## Créditos
 

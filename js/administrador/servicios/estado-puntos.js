@@ -11,10 +11,20 @@ export const ESTADOS = {
   bateria: { texto: 'Batería baja', icono: 'battery_alert' },
 };
 
+/** Solo las balizas BLE tienen batería; las etiquetas NFC son pasivas (se alimentan del celular al acercarlo). */
+export function usaBateria(punto) {
+  return (punto.properties ?? punto).tecnologia !== 'NFC';
+}
+
+/** Batería en % del punto, o undefined si no usa batería (NFC) o no la reportó. */
+export function bateriaDe(punto) {
+  return usaBateria(punto) ? (punto.properties ?? punto).bateria : undefined;
+}
+
 export function estadoDe(punto) {
   const p = punto.properties;
   if (p.activo === false) return 'inactivo';
-  if ((p.bateria ?? 100) < BATERIA_BAJA) return 'bateria';
+  if ((bateriaDe(punto) ?? 100) < BATERIA_BAJA) return 'bateria';
   return 'activo';
 }
 

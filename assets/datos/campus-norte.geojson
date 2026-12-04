@@ -4223,8 +4223,7 @@
         "piso": 1,
         "referencia": "Entrada de la biblioteca",
         "mensaje": "Estás en la entrada de la biblioteca. El ascensor está al fondo, a la derecha.",
-        "activo": true,
-        "bateria": 72
+        "activo": true
       },
       "geometry": {
         "type": "Point",
@@ -4510,8 +4509,7 @@
         "piso": 1,
         "referencia": "Starbucks",
         "mensaje": "Estás en la puerta de Starbucks.",
-        "activo": true,
-        "bateria": 81
+        "activo": true
       },
       "geometry": {
         "type": "Point",

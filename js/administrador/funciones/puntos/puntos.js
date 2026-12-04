@@ -9,7 +9,7 @@ import { dibujarMapa } from '../../../compartido/mapa/dibujar.js';
 import { clonar, llenar } from '../../../compartido/componentes/plantillas.js';
 import { mostrarError, limpiarError } from '../../../compartido/componentes/campo.js';
 import {
-  ESTADOS, BATERIA_BAJA, estadoDe, contarPuntos, tiempoDesde, ubicacionDe, avisarCambio,
+  ESTADOS, BATERIA_BAJA, estadoDe, usaBateria, bateriaDe, contarPuntos, tiempoDesde, ubicacionDe, avisarCambio,
 } from '../../servicios/estado-puntos.js';
 
 const LARGO_MENSAJE = 120; // CA152
@@ -47,7 +47,7 @@ function pintarLista({ anunciarConteo = false } = {}) {
       codigo: p.id,
       ubicacion: ubicacionDe(punto),
       tipo: p.tecnologia,
-      bateria: p.bateria !== undefined ? `${p.bateria} %` : '—',
+      bateria: !usaBateria(punto) ? 'No usa' : p.bateria !== undefined ? `${p.bateria} %` : '—',
       estado: estadoPunto.texto,
       'estado-icono': estadoPunto.icono,
     });
@@ -147,18 +147,19 @@ function registrar(evento) {
   }
 
   const { edificio, piso } = pisoElegido();
+  const tecnologia = $('[data-formulario="registrar-punto"] input[name="tecnologia"]:checked').value;
   campus.mapa.features.push({
     type: 'Feature',
     properties: {
       tipo: 'punto',
       id,
-      tecnologia: $('[data-formulario="registrar-punto"] input[name="tecnologia"]:checked').value,
+      tecnologia,
       edificio,
       piso,
       referencia: referencia.value.trim(),
       mensaje: '',
       activo: true,
-      bateria: 100,
+      ...(tecnologia === 'NFC' ? {} : { bateria: 100 }), // las etiquetas NFC no tienen batería
       ultima_senal: new Date().toISOString(),
     },
     geometry: { type: 'Point', coordinates: [lon, lat] },
@@ -197,15 +198,17 @@ function pintarEstado(punto) {
   const p = punto.properties;
   const parte = $('[data-parte="editar"]');
   const desde = tiempoDesde(p.ultima_senal);
+  const bateria = bateriaDe(punto);
   llenar(parte, {
     'punto-titulo': ubicacionDe(punto).replace(' · piso', ', piso').replace(/^/, `${p.id} · `),
-    'punto-bateria': p.bateria !== undefined ? `${p.bateria} %` : '—',
-    'punto-bateria-detalle': p.bateria === undefined ? 'Sin datos' : p.bateria < BATERIA_BAJA ? 'Batería baja: cámbiala pronto' : 'Normal',
+    'punto-bateria': !usaBateria(punto) ? 'No usa' : bateria !== undefined ? `${bateria} %` : '—',
+    'punto-bateria-detalle': !usaBateria(punto) ? 'Etiqueta NFC: no necesita batería'
+      : bateria === undefined ? 'Sin datos' : bateria < BATERIA_BAJA ? 'Batería baja: cámbiala pronto' : 'Normal',
     'punto-senal': desde,
     'punto-senal-detalle': p.activo === false ? 'Atención: sin señal' : 'Recibiendo señal',
     'mensaje-largo': String(($('#editar-mensaje').value ?? '').length),
   });
-  $('[data-indicador="bateria-punto"]', parte).classList.toggle('indicador-alerta', (p.bateria ?? 100) < BATERIA_BAJA);
+  $('[data-indicador="bateria-punto"]', parte).classList.toggle('indicador-alerta', (bateria ?? 100) < BATERIA_BAJA);
   $('[data-indicador="senal-punto"]', parte).classList.toggle('indicador-alerta', p.activo === false);
   $('[data-mensaje="punto-inactivo-aviso"]', parte).hidden = p.activo !== false;
 }

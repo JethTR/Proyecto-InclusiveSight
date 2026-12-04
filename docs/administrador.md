@@ -75,7 +75,7 @@ Un `FeatureCollection` con coordenadas `[longitud, latitud]` (WGS84). Cada eleme
 | `escalera` | LineString | `desde_piso`, `hasta_piso` | Une dos pisos; el primer punto está en `desde_piso` y el último en `hasta_piso`. Genera la alerta de riesgo |
 | `ascensor` | Point | `pisos` | Une los pisos que tengan pasillos (alternativa sin escaleras) |
 | `destino` | Point | `id`, `nombre`, `categoria`, `edificio`, `piso`, opcionales `llegada` (texto al llegar) y `punto` (punto de referencia asociado) | Lo que se busca en la app |
-| `punto` | Point | `id` (código), `tecnologia` (`BLE` o `NFC`), `edificio`, `piso`, `referencia`, opcionales `mensaje`, `activo`, `bateria`, `ultima_senal` | Puntos de referencia. Se gestionan en el panel |
+| `punto` | Point | `id` (código), `tecnologia` (`BLE` o `NFC`), `edificio`, `piso`, `referencia`, opcionales `mensaje`, `activo`, `bateria` (solo BLE: las etiquetas NFC no tienen batería), `ultima_senal` | Puntos de referencia. Se gestionan en el panel |
 | `zona` | Polygon | `id`, `nombre` | Área al aire libre que solo se dibuja (rotonda, plaza, jardín). Para caminar por ella hacen falta pasillos |
 
 Reglas:
